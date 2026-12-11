@@ -1,0 +1,30 @@
+# 本機專案規劃與私有文件
+TODO.md
+docs/PRD.md
+docs/private/
+
+# 環境變數與本機機密
+.env
+.env.*
+!.env.example
+
+# 作業系統中繼資料
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 編輯器暫存檔
+*.swp
+*.swo
+*~
+*.tmp
+*.temp
+
+# 日誌
+*.log
+
+# 通用產生輸出
+dist/
+build/
+coverage/
+.cache/

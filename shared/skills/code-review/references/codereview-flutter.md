@@ -64,5 +64,9 @@ The following aspects are considered to ensure good quality and high-performance
 13. Performance
 - [ ] 13.1 Code changes do not impact the system performance in a negative way
 14. Testing
+- [ ] 14.1 Critical logic and bug fixes have corresponding unit or widget tests where the project already maintains a test suite
+- [ ] 14.2 Tests are deterministic and do not rely on external network or flaky timing
 15. Localization
+- [ ] 15.1 User-facing strings follow the project's existing localization mechanism when l10n is configured
 16. Accessibility
+- [ ] 16.1 Interactive controls expose clear semantics/labels and remain usable under text scaling where applicable

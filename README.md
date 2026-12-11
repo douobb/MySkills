@@ -1,195 +1,122 @@
-# Codex 專案工作流程 Skills
+# MySkills — 跨平台專案工作流程 Skills 與按需多 Agent 協作
 
 [English](README.en.md)
 
-本儲存庫整理個人使用的 Codex Skills，涵蓋專案與 Git 初始化、需求文件、實作規劃、README 與專案文件維護、跨 session 交接、提交上傳、程式碼審查、重構，以及需另外安裝的 UI/UX 設計 Skill。
+本儲存庫整理同時支援 **Codex** 與 **Google Antigravity** 的自訂專案工作流程 Skills、通用多 Agent 協作規範、精簡平台全域規範與安裝腳本。兩平台皆可獨立運作；需要使用 [Orca](https://github.com/stablyai/orca) 進行多模型協作時，按需啟用 `orca-collaboration` Skill 並搭配 Orca 官方 Skills。
 
-## Skill 來源
-
-| Skill | 來源 | 說明 |
-|---|---|---|
-| `initialize-project-structure` | 自行撰寫 | 建立安全、最小且技術無關的專案初始架構 |
-| `write-project-prd` | 自行撰寫 | 建立或增量更新產品需求文件 |
-| `write-project-todo` | 自行撰寫 | 將需求轉換成可執行、可驗證的本機實作規劃 |
-| `write-project-readme` | 自行撰寫 | 根據儲存庫事實同步維護中英文 README |
-| `manage-project-docs` | 自行撰寫 | 分類、整合並檢查 docs 的獨立公開價值 |
-| `manage-project-handoff` | 自行撰寫 | 建立私有交接快照並安全恢復跨 session 專案脈絡 |
-| `manage-project-git` | 自行撰寫 | 安全初始化 Git，以正常流程提交推送，異常時停止 |
-| `code-review` | 外部 Skill 經個人微調 | 原始來源目前未確認；僅進行審查，不直接修改程式碼 |
-| `ui-ux-pro-max` | 外部 Skill | 來自 [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)，需另外安裝 |
-
-除上表明確標示的外部或改作 Skill 外，其餘 Skill 均為本儲存庫作者自行撰寫。
-
-## 專案工作流程
-
-下圖是按需選用的開發循環，不代表 Skill 會自動串接。只更新本次受影響的文件：
-
-```mermaid
-flowchart TD
-    INIT["initialize-project-structure"] --> PRD["write-project-prd"]
-    PRD --> TODO["write-project-todo"]
-    TODO --> BUILD["實作、測試與驗證"]
-
-    BUILD -.-> REVIEW["code-review"]
-    REVIEW --> REFACTOR["依要求修正或重構"]
-    REFACTOR --> BUILD
-
-    BUILD --> README_SYNC["write-project-readme<br/>公開內容改變時同步"]
-    README_SYNC --> TODO_SYNC["write-project-todo<br/>進度改變時更新"]
-    TODO_SYNC --> NEXT{"進入下一輪"}
-    TODO_SYNC -.-> GIT["manage-project-git<br/>明確要求時提交與推送"]
-    GIT --> NEXT
-
-    NEXT -->|"安排下一輪工作"| TODO
-    NEXT -->|"需求需要調整"| PRD
-```
-
-文件整理與 Git 交付按需使用 `manage-project-docs` 與 `manage-project-git`；一般程式修改不要求更新所有文件。
-
-`manage-project-handoff` 在需要切換 session 時獨立使用，保存私有短期快照；新 session 仍需核對目前儲存庫。
-
-## Skills
-
-### `initialize-project-structure`
-
-在空白目錄建立最小化、技術無關的專案骨架：
-
-- 建立中英文 README、`TODO.md`、`docs/PRD.md`、`docs/.gitkeep`、本機私有目錄 `docs/private/` 與 `src/`。
-- 建立通用 `.gitignore`，預設排除 `TODO.md`、`docs/PRD.md` 與 `docs/private/`；特定 PRD／TODO 公開例外需明確授權及敏感內容檢查。
-- 初始化完成時明確說明 TODO、PRD 與私有目錄的 Git 追蹤狀態；`docs/private/` 不放 `.gitkeep`，因此 clone 後可能需由使用它的 Skill 相容補建。
-- 初始化前檢查目錄，避免覆寫既有內容。
-- 不選擇程式語言、框架、授權或套件管理工具，也不初始化 Git。
-
-### `write-project-prd`
-
-根據使用者需求、既有文件與儲存庫內容建立或更新 `docs/PRD.md`：
-
-- 定義問題、目標、範圍、功能與非功能需求。
-- 使用穩定的 `FR-XXX` ID 與可驗證驗收條件。
-- 區分已確認、規劃與待確認資訊。
-- 保留有效需求並採增量更新，不拆解實作任務或撰寫程式碼。
-- PRD 預設保持本機私有與 Git 忽略；缺少規則時增量補上，既有追蹤未經確認時先停止。
-
-### `write-project-todo`
-
-將 PRD 與目前專案狀態轉換成本機 `TODO.md`：
-
-- 預設使用輕量勾選清單；需求追蹤或複雜協作時才使用穩定 `TASK-XXX` ID。
-- 只有實際存在依賴時才檢查排序、循環及阻塞。
-- 只有存在可信證據時才標記任務完成。
-- TASK 完成不等於對應 FR 已通過驗收。
-- 不修改 PRD，也不自動執行任務。
-- TODO 預設保持本機私有與 Git 忽略；明確公開前先檢查內部追蹤與敏感內容。
-
-### `write-project-readme`
-
-根據儲存庫的實際內容建立或同步 `README.md` 與 `README.en.md`：
-
-- 檢查程式碼、設定、測試、文件、引用與發布資訊。
-- 保持繁體中文與英文版本語意一致。
-- 面向一般使用者與新開發者，以簡潔條列精選重點功能；長篇架構、安裝與參數說明可拆成公開文件並連結。
-- 先判斷變更是否有文件價值，優先修正既有說明，不把每次修改都新增成一項紀錄。
-- 區分已實作、規劃中與未確認內容。
-- 保留正確的人工內容並採增量更新，不虛構功能、版本、連結或測試結果。
-- 將 TODO、PRD 與 `docs/private/` 視為私有輸入，只建立可由公開證據獨立理解的最小公開投影。
-
-### `manage-project-docs`
-
-盤點 `docs/`，分類為公開且可保留、私有且可保留、需要整理、建議移除：
-
-- 逐檔回報簡介、分類、Git 狀態、關鍵風險與具體方案。
-- 公開文件須能脫離私有 TODO／PRD 獨立閱讀，具讀者價值、已驗證內容與公開入口。
-- 合併、搬移、刪除與公開／忽略變更須確認具體方案；純排版或明確指定的小幅非破壞性修改可直接處理。
-- 沿用既有架構，不建立空分類；保留獨特決策理由，搬移後修正連結。
-- 保護 `docs/PRD.md` 與 `docs/private/HANDOFF.md`；私有歸檔按核准範圍重用或補建私有邊界。
-- 發現憑證時停止並建議撤銷／輪替；忽略規則不解除追蹤或清除歷史。
-
-### `manage-project-handoff`
-
-建立、更新或讀取 `docs/private/HANDOFF.md`：
-
-- 維持單一最新短期快照，保存有效特殊要求、決策理由、未完成工作、阻塞與下一步。
-- 引用 PRD、TODO、README 與長期規範，不複製全文或自動更新它們。
-- Git 狀態與驗證結果只在有助接手時加入，恢復時重新核對現況。
-- 只要求交接不代表授權實作、提交或推送；不記錄憑證、不直接公開。
-- 被忽略的快照不會自動跨裝置同步；建立時才按需要補建私有邊界。
-
-### `manage-project-git`
-
-統一首次初始化、指定範圍提交與上傳：
-
-- 正常流程直接檢查狀態、差異、機密及必要驗證，再精確暫存、提交與推送。
-- 主檔包含一般路徑，`references/` 僅保留首次初始化與異常處理。
-- 提交／推送須有明確授權；提交前確認一次 commit message、範圍與推送目標，其餘已授權正常步驟不反覆確認，也不自動串接文件或審查 Skill。
-- 保護 TODO、PRD 與私有目錄；檢查 staged 及所有 outgoing commits，包括中間提交的暴露風險。
-- 機密、混合暫存、衝突、分歧或重要驗證失敗時停止，由使用者選擇方案；不自動重寫歷史或強制推送。
-
-### `code-review`
-
-針對正確性、安全性、效能、架構與可維護性進行程式碼審查：
-
-- 依證據與嚴重程度整理問題、觸發條件、位置、影響及改善方向。
-- 提供建議或差異範例，但不修改檔案或 Git 狀態，也不自動啟動重構。
-- Dart／Flutter 清單依專案設定條件式套用，不強迫特定架構、lint 套件或相依升級。
-
-此 Skill 由外部來源版本經個人微調而成；原始來源目前未確認。
-
-### `ui-ux-pro-max`
-
-UI/UX 設計輔助 Skill，來源為 [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)。本儲存庫只保留來源連結，使用前需依上游說明自行安裝。
-
-## 目錄結構
+## 四目錄架構與責任分工
 
 ```text
 .
-├── initialize-project-structure/
-├── write-project-prd/
-├── write-project-todo/
-├── write-project-readme/
-├── manage-project-docs/
-├── manage-project-handoff/
-├── manage-project-git/
-├── code-review/
-├── AGENTS.md
+├── shared/
+│   ├── skills/                     # 5 個跨平台共用工作流 Skills
+│   └── rules/
+│       └── agent-collaboration.md  # 通用角色職責、Worker 護欄、授權與越權驗收
+├── codex/
+│   ├── skills/                     # 3 個 Codex 適配 Skills（docs / git / handoff）
+│   ├── agents/
+│   │   └── luna-worker.toml        # Codex 原生 Subagent（gpt-6-luna + max）
+│   └── AGENTS.md                   # Codex 精簡全域規範來源
+├── antigravity/
+│   ├── skills/                     # 3 個 Antigravity 適配 Skills（docs / git / handoff）
+│   └── GEMINI.md                   # Antigravity 精簡全域規範來源（含按需協作入口）
+├── orca/
+│   └── skills/
+│       └── orca-collaboration/
+│           └── SKILL.md            # Orca 專用個人模型分工、開發流程與使用偏好
+├── install.ps1
+├── AGENTS.md                       # 僅管理 MySkills 儲存庫本身
+├── .gitignore
 ├── README.md
 └── README.en.md
 ```
 
-每個 Skill 包含繁體中文 `SKILL.md` 與 `agents/openai.yaml`，必要時使用 `references/`；不再維護英文 Skill 副本。專案 README 仍維持中英文同步。
+| 層級 | 負責內容 |
+|---|---|
+| `codex/AGENTS.md`、`antigravity/GEMINI.md` | 各平台一般獨立開發規範、原生提問工具與安全底線 |
+| `shared/rules/agent-collaboration.md` | 不綁定模型與工具的通用角色職責、UI/UX 與正式文件保護、授權與驗收標準 |
+| `orca/skills/orca-collaboration/SKILL.md` | 個人多模型分工（Neon／Hydrogen／Sol／Luna Max）、三種開發模式（預設 `Neon → Hydrogen → Sol → Neon`）與 Orca 使用偏好 |
+| Orca 官方 Skills（`orchestration`、`orca-cli`、`orca-computer-use`） | 實際派遣、任務管理、通訊與回報（由官方獨立安裝與維護，本儲存庫不複製） |
 
-## 安裝與使用
+## Skill 列表與來源
 
-將需要的完整 Skill 資料夾複製或連結到目前 Codex 使用的個人 skills 目錄。本環境使用 `%USERPROFILE%\.codex\skills\`；其他安裝方式請以實際可辨識的目錄為準。保留各 Skill 的 `agents/` 與引用資源，不複製整個倉庫或覆寫其他已安裝 Skill。連結可讓本地修改直接反映；未刷新時重新啟動 Codex。
+| Skill | 位置 | 來源 | 說明 |
+|---|---|---|---|
+| `initialize-project-structure` | `shared/skills/` | 自行撰寫 | 在空白目錄建立最小化、技術無關的專案骨架與預設私有忽略規則 |
+| `write-project-prd` | `shared/skills/` | 自行撰寫 | 建立或增量更新預設私有的 `docs/PRD.md` |
+| `write-project-todo` | `shared/skills/` | 自行撰寫 | 建立或增量更新預設私有的 `TODO.md` 實作清單 |
+| `write-project-readme` | `shared/skills/` | 自行撰寫 | 依儲存庫事實同步維護繁體中文與英文 README |
+| `code-review` | `shared/skills/` | 外部 Skill 經個人微調 | 原始來源目前未確認；純唯讀審查，並支援多 Agent 獨立 Reviewer 檢核 |
+| `manage-project-docs` | `codex/`、`antigravity/` | 自行撰寫 | 盤點與分類 `docs/` 獨立公開價值；各平台適配原生互動確認 |
+| `manage-project-git` | `codex/`、`antigravity/` | 自行撰寫 | 安全初始化 Git、檢查機密與私有路徑、精確提交推送；各平台適配互動與沙盒邊界 |
+| `manage-project-handoff` | `codex/`、`antigravity/` | 自行撰寫 | 維護單一私有短期交接快照 `docs/private/HANDOFF.md` |
+| `orca-collaboration` | `orca/skills/` | 自行撰寫 | 選用；明確啟用 Orca 多 Agent 協作時，供 Coordinator 按需載入個人分工與流程 |
+| `ui-ux-pro-max` | 外部安裝 | 外部 Skill | 來自 [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)，需另行安裝 |
 
-例如輸入：
+除上表明確標示的外部或改作 Skill 外，其餘 Skill 均為本儲存庫作者自行撰寫。詳細 Orca 模型選擇、互補驗證與使用偏好以 [orca/skills/orca-collaboration/SKILL.md](orca/skills/orca-collaboration/SKILL.md) 為準。
 
-```text
-使用 $write-project-todo 更新本次受影響的任務。
-使用 $code-review 唯讀審查目前 diff。
+## 安裝與啟用
+
+### 1. 安裝 MySkills（核心 8 個 Skills 不依賴 Orca）
+
+使用根目錄 [install.ps1](install.ps1)（PowerShell，Windows）：
+
+```powershell
+# 預覽變更（不寫入任何檔案）
+.\install.ps1 -Target all -DryRun
+
+# 僅安裝核心 Skills 與共用協作規範（不含 orca-collaboration）
+.\install.ps1 -Target all
+
+# 選擇性加裝 orca-collaboration 至 Antigravity（預設 Coordinator 平台）
+.\install.ps1 -Target all -IncludeOrca -DryRun
+.\install.ps1 -Target all -IncludeOrca
+
+# 一併備份並更新全域規範與 Codex Luna Subagent
+.\install.ps1 -Target all -IncludeOrca -IncludeGlobalRules -IncludeCodexAgents
 ```
 
-倉庫根目錄 [AGENTS.md](AGENTS.md) 只管理本倉庫，不會因複製／連結 Skill 而自動套用到其他專案。跨專案需要共通規則時，將適用條目合併到目標專案的 `AGENTS.md`，或個人的 `%USERPROFILE%\.codex\AGENTS.md`；保留既有規範，不整份覆寫。各 Skill 已保留必要的隱私、授權及唯讀限制，不依賴這項額外部署才能安全使用。
+**安裝位置與安全保護：**
 
-複製安裝的 Skill 需在更新後重新同步；連結安裝直接使用來源內容。更新後可用 Skill 清單確認載入結果。
+- **Skills**：Codex 對應 `%USERPROFILE%\.codex\skills\`；Antigravity 對應 `%USERPROFILE%\.gemini\config\skills\`（同名以平台專用覆蓋 `shared/`；`-IncludeOrca` 僅將 `orca-collaboration` 安裝至 Antigravity，不強制裝至 Codex）。
+- **共用協作規範**：同步 `shared/rules/agent-collaboration.md` 至 `%USERPROFILE%\.codex\references\` 與 `%USERPROFILE%\.gemini\config\skills\_shared\`（位於 Antigravity 允許讀取範圍內且不含 `SKILL.md`，不干擾單獨對話或 Codex `.rules` 目錄）。
+- **預設模式（`Copy`）**：採實體目錄複製（可選 `-Mode Junction`）；絕不覆寫或刪除第三方 Skills（如 `ui-ux-pro-max`）、未知自訂 Skills、`config.toml` 或 `default.rules`，且預設不覆寫全域規範（須加 `-IncludeGlobalRules`／`-IncludeCodexAgents` 才會先 `.bak` 備份後更新）。
 
-### 非 Plan 模式的同輪提問（選用）
+### 2. 選用：搭配 Orca 啟用多 Agent 協作
 
-若希望 Codex 在非 Plan 模式使用 `request_user_input` 顯示選項或輸入欄，請先在個人 `~/.codex/config.toml`（Windows：`%USERPROFILE%\.codex\config.toml`）啟用：
+1. 依官方文件安裝 `agy` CLI（Windows PowerShell：`irm https://antigravity.google/cli/install.ps1 | iex`）與 [Orca Desktop](https://orca.dev/)，並於 Orca 設定啟用 Orchestration。
+2. 透過官方方式獨立安裝 Orca 官方 Skills（本腳本不自動安裝外部工具）：
+
+```bash
+npx skills add https://github.com/stablyai/orca --skill orchestration --global
+npx skills add https://github.com/stablyai/orca --skill orca-cli --global
+# 按需安裝桌面與外部瀏覽器 GUI 操作能力
+npx skills add https://github.com/stablyai/orca --skill orca-computer-use --global
+```
+
+3. **啟用方式**：一般獨立對話不會啟動 Orca 協作；需要協作時於 Coordinator 對話明確要求 Orca 協作或手動呼叫 `/orca-collaboration`（詳細策略見 [orca-collaboration/SKILL.md](orca/skills/orca-collaboration/SKILL.md)）。
+
+> [!NOTE]
+> 已於本機 Windows 環境搭配 `agy` CLI 與 Orca Desktop 驗證預設日常協作流程（`Neon → Hydrogen → Sol → Neon`、重用 Executor、UI/UX 與正式文件護欄及沙盒限制）；其他進階情境（如多 Worktree 平行開發與遠端執行）可依實際需求逐步驗證。
+
+### 3. Codex 選用設定：非 Plan 模式同輪提問
+
+若希望 Codex 在非 Plan 模式使用 `request_user_input`，可在 `%USERPROFILE%\.codex\config.toml` 啟用：
 
 ```toml
 [features]
 default_mode_request_user_input = true
 ```
 
-已有 `[features]` 時只加入該設定，不重複建立區段或覆寫其他內容。設定後重新啟動 Codex，確認目前版本與介面支援。
+已有 `[features]` 時僅加入該鍵值；此設定不取代系統權限授權，未啟用時各 Skill 仍可退回一般對話確認。[官方設定 Schema](https://developers.openai.com/codex/config-schema.json)
 
-此旗標仍屬開發中功能，版本與介面可能有差異；它不取代系統權限授權。未啟用、工具不可用或不允許該用途時，Skill 仍可改用一般對話確認，無須為了使用其他功能強制開啟。[官方設定 Schema](https://developers.openai.com/codex/config-schema.json)
+## 平台差異對照
 
-## 共同設計原則
-
-- Skill 僅維護繁體中文 `SKILL.md`；README 維持雙語等價。
-- Skill 按需獨立使用，不自動串接無關流程；重構可直接交給 Codex，遵守共通規範。
-- YAML `name` 使用英文 kebab-case；指令、路徑與識別字保留原文。
-- 先使用既有上下文與儲存庫事實，不虛構需求、實作、版本、進度或驗證結果。
-- 明確分離長期規範、產品需求、實作規劃、session 交接、程式碼修改與公開文件的責任。
-- 優先採增量更新，保留仍正確且有用的人工內容。
+| 項目 | Codex | Google Antigravity |
+|---|---|---|
+| 全域規範路徑 | `%USERPROFILE%\.codex\AGENTS.md` | `%USERPROFILE%\.gemini\GEMINI.md` |
+| 全域 Skills 路徑 | `%USERPROFILE%\.codex\skills\` | `%USERPROFILE%\.gemini\config\skills\` |
+| 共用協作規範路徑 | `%USERPROFILE%\.codex\references\agent-collaboration.md` | `%USERPROFILE%\.gemini\config\skills\_shared\agent-collaboration.md` |
+| 原生多選提問 | `request_user_input` | `ask_question`（簡單確認／授權走一般對話） |
+| 獨立模式 Subagent | `agents/luna-worker.toml`（Luna Max） | 原生子代理工具 |
+| Orca 協作定位 | Worker 模式遵循共用護欄且不派生內部 Subagent | 按需載入 `orca-collaboration` 擔任 Coordinator |

@@ -1,30 +1,24 @@
-# 專案 Agent 共通規範
+# MySkills 儲存庫專案規範
 
-## 基本工作原則
+本檔案僅規範 `MySkills` 儲存庫本身的維護作業；各平台全域規範分別維護於 `codex/AGENTS.md` 與 `antigravity/GEMINI.md`，通用協作規範維護於 `shared/rules/agent-collaboration.md`，Orca 個人協作策略維護於 `orca/skills/orca-collaboration/SKILL.md`，彼此不混用。
 
-- 使用台灣繁體中文撰寫回覆、文件與 commit message；程式碼識別字保留原文。
-- 修改前理解相關需求、架構與現有實作，分析深度與任務複雜度相稱。
-- 遵守本次範圍，保留有效人工內容、使用者既有及無關修改；工作樹不必乾淨，重疊修改無法安全隔離時回報。
-- 重要設計決策簡要說明原因與取捨；回覆精簡、聚焦重點。
-- 程式碼實作優先委派 `gpt-6-luna`、`max` reasoning effort 的 worker，相近工作優先複用；主代理界定範圍、審查實際差異與驗證證據，不只依完成回報驗收。指定能力不可用時回報，不默默替換。
-- Skill 按需求使用，不自動串接無關流程或重寫無關文件。
+## 語言與檔案慣例
 
-## 安全與驗證
+- 使用繁體中文（台灣）撰寫回覆、Skill 內容、規範文件與 commit message；程式碼、指令、路徑與識別字保留原文。
+- 各 Skill 僅維護單一份繁體中文 `SKILL.md`（不維護英文 `SKILL_en.md` 副本），YAML `name` 使用英文 kebab-case。
+- 專案根目錄 `README.md` 與 `README.en.md` 維持語意同步。
 
-- 不揭露憑證、個資或私有規劃；`TODO.md`、`docs/PRD.md`、`docs/private/` 預設私有。公開特定 PRD／TODO 須明確授權並先檢查內容；HANDOFF 不直接公開。
-- 未經明確授權不得 commit、push、執行破壞性 Git 操作或改寫歷史；詳細流程由 `manage-project-git` 維護。
-- 辨識相關既有測試，依風險執行必要驗證；如實回報既有失敗與未驗證範圍。
-- 純重構維持可觀察的外部行為；審查建議先核對現況，行為改變的修復須在授權範圍內並分開說明。
-- 公開文件面向一般使用者與新開發者，只保留有閱讀價值的內容，不提及私有／被忽略文件、私人事項或未公開規劃；必要安裝設定與忽略規則教學可例外，但不揭露真實私有內容。修改 README 時，若專案有中英文版本，應保持內容同步。
+## 四目錄與跨平台維護原則
 
-## 提問與確認
+- `shared/`：維護跨平台共用 Skills（`skills/`）與通用多 Agent 協作規範（`rules/agent-collaboration.md`）；不得硬編碼單一平台專用工具名稱、模型名稱、推理強度或 Orca CLI 操作指令。
+- `codex/`：維護 Codex 專用 Skills、原生 Subagent 設定（`agents/luna-worker.toml`，保留 `gpt-6-luna`＋`max`）與全域規範來源（`AGENTS.md`），完整保留獨立模式原體驗，僅加必要 Orca Worker 模式例外。
+- `antigravity/`：維護 Antigravity 專用 Skills 與精簡全域規範來源（`GEMINI.md`），僅保留按需載入 `orca-collaboration` 的條件式入口，不於全域規範內塞入完整 Orca 模型策略。
+- `orca/`：維護 Orca 專用個人協作策略 Skill（`skills/orca-collaboration/SKILL.md`），集中管理個人模型分工、開發流程與 Orca 使用偏好；不複製、修改 Orca 官方 Skills（`orchestration`、`orca-cli`、`orca-computer-use`），亦不自建派遣腳本、Adapter、Plugin 或 Hook。
+- 同名 Skill 允許在兩平台維護各自完整的 `SKILL.md`；不建立無實際用途的空目錄或檔案。
 
-- 必要澄清或決策優先使用 `request_user_input`，依問題選擇選項或自由輸入，取得有效回答後接續同輪執行；已確認或低風險事項不反覆詢問。
-- 未確認前不執行依賴該答案的動作，可繼續不受影響的唯讀檢查；預選、取消、空回答或逾時不視為同意。
-- 已授權範圍內的內容／方案選擇不等同新增操作授權，不僅因工具禁止權限請求就退回對話。只有工具不可用或明確禁止該類提問時才退回一般對話等待；新增操作授權與系統權限批准另行處理，不擴大原有範圍。
+## 安全、隱私與交付
 
-## 資料結構與向後相容
-
-修改 Schema、API 或資料格式時，應依專案階段決定相容策略。尚未正式上線且沒有外部相容性承諾時，優先統一使用新結構，不為假設中的舊版本保留相容邏輯。
-
-若無法確認專案階段或舊資料是否需要相容，應先詢問使用者。涉及既有資料的刪除或覆寫時，必須取得明確同意。
+- 嚴禁將本機個人設定（如 `config.toml`、`default.rules`）、憑證、Token、API Key、個資或本機絕對路徑納入公開儲存庫。
+- `TODO.md`、`docs/PRD.md`、`docs/private/` 預設私有且受 `.gitignore` 保護；公開文件不提及或揭露私有規劃內容（必要安裝與忽略規則說明除外）。
+- 修改安裝腳本時，先於隔離臨時目錄驗證，不得直接以破壞性測試操作本機正式環境；修改正式全域環境前須提供 Dry Run 預覽並取得確認。
+- 未經明確授權不得執行 `git commit`、`git push` 或破壞性 Git 操作。
