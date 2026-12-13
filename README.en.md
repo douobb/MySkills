@@ -2,7 +2,7 @@
 
 [繁體中文](README.md)
 
-This repository maintains custom project-workflow Skills, shared multi-agent collaboration rules, concise platform global rule sources, and an installation script for both **Codex** and **Google Antigravity**. Both platforms work completely independently; when multi-model collaboration is needed with [Orca](https://github.com/stablyai/orca), Coordinators load the optional `orca-collaboration` Skill on demand alongside official Orca Skills.
+This repository maintains personal project-workflow Skills, concise platform global rules, and multi-agent collaboration guardrails for **Codex** and **Google Antigravity**. Both platforms work independently; when collaborating across models in [Orca](https://github.com/stablyai/orca), official Orca Skills handle native dispatch and messaging while this repository provides the optional `orca-collaboration` preferences and safety guardrails.
 
 ## Four-Directory Architecture & Responsibilities
 
@@ -11,7 +11,7 @@ This repository maintains custom project-workflow Skills, shared multi-agent col
 ├── shared/
 │   ├── skills/                     # 5 cross-platform workflow Skills
 │   └── rules/
-│       └── agent-collaboration.md  # Generic role duties, Worker guardrails, approvals & acceptance
+│       └── agent-collaboration.md  # Multi-agent guardrails (scope, UI/UX, docs, review & safety)
 ├── codex/
 │   ├── skills/                     # 3 Codex-adapted Skills (docs / git / handoff)
 │   ├── agents/
@@ -19,13 +19,13 @@ This repository maintains custom project-workflow Skills, shared multi-agent col
 │   └── AGENTS.md                   # Concise Codex global rule source
 ├── antigravity/
 │   ├── skills/                     # 3 Antigravity-adapted Skills (docs / git / handoff)
-│   └── GEMINI.md                   # Concise Antigravity global rule source (with on-demand entry)
+│   └── GEMINI.md                   # Concise Antigravity global rule source
 ├── orca/
 │   └── skills/
 │       └── orca-collaboration/
-│           ├── SKILL.md                    # Role-based workflows, model precedence & pre-work check
+│           ├── SKILL.md                    # Task-driven model recommendation, pre-work check & preferences
 │           └── references/
-│               └── model-preferences.md    # Overridable personal default models & effort levels
+│               └── model-preferences.md    # Overridable personal model & quota reference
 ├── install.ps1
 ├── AGENTS.md                       # Governs only the MySkills repository itself
 ├── .gitignore
@@ -35,10 +35,10 @@ This repository maintains custom project-workflow Skills, shared multi-agent col
 
 | Layer | Responsibilities |
 |---|---|
-| `codex/AGENTS.md`, `antigravity/GEMINI.md` | Standalone daily development rules, native prompting tools, and safety baselines |
-| `shared/rules/agent-collaboration.md` | Tool- and model-agnostic definitions for 5 roles (Coordinator / Designer / Executor / Reviewer / Researcher), UI/UX and formal-doc protection, approvals, sandbox, and verification |
-| `orca/skills/orca-collaboration/` | Role-based flexible workflows (default daily `Coordinator → Executor → Reviewer → Coordinator`), pre-implementation confirmation, and overridable personal model preferences (`references/model-preferences.md`) |
-| Official Orca Skills (`orchestration`, `orca-cli`, `orca-computer-use`) | Actual dispatch, task management, messaging, and reporting (installed and maintained upstream, never forked here) |
+| `codex/AGENTS.md`, `antigravity/GEMINI.md` | Standalone daily development preferences, native prompting tools, safety baselines, and concise Orca entry |
+| `shared/rules/agent-collaboration.md` | Cross-platform multi-agent guardrails (minimal edits, UI/UX & formal-doc protection, independent read-only review, approvals, lightweight overrun checks) |
+| `orca/skills/orca-collaboration/` | Optional personal collaboration policy: task-driven model recommendation, single pre-work confirmation, and overridable model preferences (`references/model-preferences.md`) |
+| Official Orca Skills (`orchestration`, `orca-cli`, `orca-computer-use`) | Native dispatch, task tracking, messaging, Q&A, and reporting (installed and maintained upstream, never forked here) |
 
 ## Skills & Sources
 
@@ -48,14 +48,14 @@ This repository maintains custom project-workflow Skills, shared multi-agent col
 | `write-project-prd` | `shared/skills/` | Authored for this repository | Creates or incrementally updates a private-by-default `docs/PRD.md` |
 | `write-project-todo` | `shared/skills/` | Authored for this repository | Creates or incrementally updates a private-by-default `TODO.md` checklist |
 | `write-project-readme` | `shared/skills/` | Authored for this repository | Synchronizes Traditional Chinese and English README files from verified facts |
-| `code-review` | `shared/skills/` | External skill with personal modifications | Original source currently unconfirmed; read-only code review including independent Reviewer checks |
+| `code-review` | `shared/skills/` | External skill with personal modifications | Original source currently unconfirmed; read-only code review including independent multi-agent checks |
 | `manage-project-docs` | `codex/`, `antigravity/` | Authored for this repository | Inventories and classifies `docs/` for independent public readability; adapted per platform |
 | `manage-project-git` | `codex/`, `antigravity/` | Authored for this repository | Safely initializes Git, scans secrets/private paths, commits, and pushes; adapted for each platform's prompts and sandbox |
 | `manage-project-handoff` | `codex/`, `antigravity/` | Authored for this repository | Maintains a single private short-term snapshot at `docs/private/HANDOFF.md` |
-| `orca-collaboration` | `orca/skills/` | Authored for this repository | Optional; enabled by default for Orca primary Coordinators (and manually via `/orca-collaboration`) for role-based collaboration and overridable model preferences |
+| `orca-collaboration` | `orca/skills/` | Authored for this repository | Optional; enabled by default for Orca primary Agents (and via `/orca-collaboration`) for task-driven model recommendations and collaboration preferences |
 | `ui-ux-pro-max` | External install | External skill | From [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill); install separately |
 
-Except for the skills explicitly marked as external or adapted above, all remaining skills were authored by this repository's owner. See [orca/skills/orca-collaboration/SKILL.md](orca/skills/orca-collaboration/SKILL.md) and [references/model-preferences.md](orca/skills/orca-collaboration/references/model-preferences.md) for full workflows and personal defaults.
+Except for the skills explicitly marked as external or adapted above, all remaining skills were authored by this repository's owner. See [orca/skills/orca-collaboration/SKILL.md](orca/skills/orca-collaboration/SKILL.md) and [references/model-preferences.md](orca/skills/orca-collaboration/references/model-preferences.md) for collaboration preferences.
 
 ## Installation and Activation
 
@@ -67,7 +67,7 @@ Use the root [install.ps1](install.ps1) script (PowerShell on Windows):
 # Preview changes (writes nothing)
 .\install.ps1 -Target all -DryRun
 
-# Install core Skills and shared collaboration rules only (without orca-collaboration)
+# Install core Skills and shared guardrails only (without orca-collaboration)
 .\install.ps1 -Target all
 
 # Optionally include orca-collaboration (with references/model-preferences.md) for selected targets
@@ -80,9 +80,9 @@ Use the root [install.ps1](install.ps1) script (PowerShell on Windows):
 
 **Target paths and safeguards:**
 
-- **Skills & overwrite behavior**: `%USERPROFILE%\.codex\skills\` for Codex and `%USERPROFILE%\.gemini\config\skills\` for Antigravity (platform-specific entries override `shared/`). Syncing a managed skill replaces the same-named target folder with the repository version; save any personal edits back into this repo or keep a separate copy. `-IncludeOrca` syncs `orca-collaboration` and its `references/` to selected targets; omitting `-IncludeOrca` simply skips installing/updating it without removing a previously installed copy.
-- **Shared collaboration rules**: Syncs `shared/rules/agent-collaboration.md` to `%USERPROFILE%\.codex\references\` and `%USERPROFILE%\.gemini\config\skills\_shared\` (inside Antigravity's readable skills tree without `SKILL.md`, avoiding standalone chat interference or Codex's `.rules` directory).
-- **Default sync mode (`Copy`)**: Uses physical directory copies (`-Mode Junction` optional); never overwrites or removes unrelated third-party skills (such as `ui-ux-pro-max`), unknown custom skills, `config.toml`, or `default.rules`, and protects global rules unless `-IncludeGlobalRules` / `-IncludeCodexAgents` is explicitly passed (creating `.bak` backups first).
+- **Managed same-name sync & third-party protection**: `%USERPROFILE%\.codex\skills\` for Codex and `%USERPROFILE%\.gemini\config\skills\` for Antigravity (platform-specific entries override `shared/`). The installer only syncs and replaces same-named Skills managed by this repository (save personal edits back into this repo or keep a backup); other differently named third-party or custom Skills (such as `ui-ux-pro-max`) are never overwritten or deleted. `-IncludeOrca` controls installing/updating `orca-collaboration` without removing a previously installed copy when omitted.
+- **Shared guardrails**: Syncs `shared/rules/agent-collaboration.md` to `%USERPROFILE%\.codex\references\` and `%USERPROFILE%\.gemini\config\skills\_shared\` (inside Antigravity's readable skills tree without `SKILL.md`, avoiding standalone chat interference or Codex's `.rules`).
+- **Default sync mode (`Copy`)**: Uses physical directory copies (`-Mode Junction` optional); leaves `config.toml` and `default.rules` untouched, and protects global rules unless `-IncludeGlobalRules` / `-IncludeCodexAgents` is explicitly passed (creating `.bak` backups first).
 
 ### 2. Optional: Enable Multi-Agent Collaboration with Orca
 
@@ -96,13 +96,12 @@ npx skills add https://github.com/stablyai/orca --skill orca-cli --global
 npx skills add https://github.com/stablyai/orca --skill orca-computer-use --global
 ```
 
-3. **Activation & Role-Based Collaboration**:
-   - **Auto-enable with standalone isolation**: Enabled by default in Orca primary Agent chats without a Worker preamble (manual `/orca-collaboration` remains supported); standalone Antigravity and Codex chats are unaffected.
-   - **Role-based, task-driven recommendations & inline overrides**: Roles (Coordinator / Designer / Executor / Reviewer / Researcher) are decoupled from models, with personal preferences, complexity, and quota principles centralized in [references/model-preferences.md](orca/skills/orca-collaboration/references/model-preferences.md). Coordinators proactively recommend models per task, and inline overrides (or pre-approved fallback models) never modify the defaults file.
-   - **Single pre-implementation confirmation**: Before starting new features or larger changes, the Coordinator briefly summarizes goal, scope, recommended roles/models with rationale, optional fallback, protected items, and verification. One approval covers routine dispatches, review fixes, and pre-approved fallback switches within scope (Git writes and sandbox elevations still require separate approval). Cross-platform Coordinator handoffs can use `manage-project-handoff` to record collaboration context and reference IDs.
+3. **Collaboration Workflow**:
+   - **Auto-enable with standalone isolation**: Enabled by default when an Orca primary Agent starts coding tasks (manual `/orca-collaboration` remains supported); standalone Antigravity/Codex chats and dispatched Workers are unaffected.
+   - **Task-driven recommendations & single pre-work confirmation**: Before new features or larger changes, the Coordinator briefly states goal, scope, recommended models/duties (with optional fallback), protected items, and verification using [references/model-preferences.md](orca/skills/orca-collaboration/references/model-preferences.md). One approval covers routine dispatches and review fixes within scope (Git writes and sandbox elevations still require separate approval); inline overrides never modify the preferences file.
 
 > [!NOTE]
-> The default daily collaboration workflow (`Neon → Hydrogen → Sol → Neon`, Executor session reuse, UI/UX and formal-doc guardrails, Orca embedded browser, and single-action sandbox approval) has been verified locally on Windows with `agy` CLI and Orca Desktop; Codex as Orca Coordinator, Claude/Astra Workers, fallback switching, and cross-platform Coordinator handoffs remain to be validated in live runs.
+> The default daily collaboration workflow (`Neon → Hydrogen → Sol → Neon`, Worker reuse for fixes, UI/UX and formal-doc guardrails, Orca embedded browser, and single-action sandbox approval) has been verified locally on Windows with `agy` CLI and Orca Desktop; Codex as Orca Coordinator, Claude/Astra Workers, fallback model switching, and cross-platform Coordinator handoffs remain to be validated in live runs.
 
 ### 3. Optional Codex Setting: Same-Turn Questions Outside Plan Mode
 
@@ -121,7 +120,7 @@ Add only this key if `[features]` already exists; it does not replace system per
 |---|---|---|
 | Global rules path | `%USERPROFILE%\.codex\AGENTS.md` | `%USERPROFILE%\.gemini\GEMINI.md` |
 | Global skills path | `%USERPROFILE%\.codex\skills\` | `%USERPROFILE%\.gemini\config\skills\` |
-| Shared collaboration rules | `%USERPROFILE%\.codex\references\agent-collaboration.md` | `%USERPROFILE%\.gemini\config\skills\_shared\agent-collaboration.md` |
+| Shared guardrails path | `%USERPROFILE%\.codex\references\agent-collaboration.md` | `%USERPROFILE%\.gemini\config\skills\_shared\agent-collaboration.md` |
 | Native structured prompts | `request_user_input` | `ask_question` (plain chat for simple approvals) |
 | Standalone subagents | `agents/luna-worker.toml` (Luna Max) | Native subagent tools |
-| Orca collaboration role | Can auto-load `orca-collaboration` as Coordinator (unified Orca dispatch); follows shared guardrails in Worker mode without spawning subagents | Auto-loads `orca-collaboration` as Orca Coordinator (standalone mode unaffected) |
+| Orca collaboration entry | Primary Agent auto-loads `orca-collaboration` (native Orca dispatch); Workers follow shared guardrails without mixing native subagents | Primary Agent auto-loads `orca-collaboration`; standalone mode unaffected |
