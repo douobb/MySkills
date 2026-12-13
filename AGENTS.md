@@ -13,7 +13,7 @@
 - `shared/`：維護跨平台共用 Skills（`skills/`）與通用多 Agent 協作規範（`rules/agent-collaboration.md`）；不得硬編碼單一平台專用工具名稱、模型名稱、推理強度或 Orca CLI 操作指令。
 - `codex/`：維護 Codex 專用 Skills、原生 Subagent 設定（`agents/luna-worker.toml`，保留 `gpt-6-luna`＋`max`）與全域規範來源（`AGENTS.md`），完整保留獨立模式原體驗，僅加必要 Orca Worker 模式例外。
 - `antigravity/`：維護 Antigravity 專用 Skills 與精簡全域規範來源（`GEMINI.md`），僅保留按需載入 `orca-collaboration` 的條件式入口，不於全域規範內塞入完整 Orca 模型策略。
-- `orca/`：維護 Orca 專用個人協作策略 Skill（`skills/orca-collaboration/SKILL.md`），集中管理個人模型分工、開發流程與 Orca 使用偏好；不複製、修改 Orca 官方 Skills（`orchestration`、`orca-cli`、`orca-computer-use`），亦不自建派遣腳本、Adapter、Plugin 或 Hook。
+- `orca/`：維護 Orca 專用角色導向協作 Skill（`skills/orca-collaboration/SKILL.md`）與獨立可覆蓋模型偏好（`skills/orca-collaboration/references/model-preferences.md`）；不複製、修改 Orca 官方 Skills（`orchestration`、`orca-cli`、`orca-computer-use`），亦不自建派遣腳本、Adapter、Model Router、Plugin 或 Hook。
 - 同名 Skill 允許在兩平台維護各自完整的 `SKILL.md`；不建立無實際用途的空目錄或檔案。
 
 ## 安全、隱私與交付

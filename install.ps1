@@ -4,7 +4,7 @@
 .DESCRIPTION
     - Codex 安裝：shared/skills + codex/skills（同名以 codex 優先）+ shared/rules -> .codex/references/。
     - Antigravity 安裝：shared/skills + antigravity/skills（同名以 antigravity 優先）+ shared/rules -> .gemini/config/skills/_shared/。
-    - 加上 -IncludeOrca 時，額外將 orca/skills/（如 orca-collaboration）選擇性安裝至 Antigravity（預設 Coordinator 平台）；不強制安裝至 Codex。
+    - 加上 -IncludeOrca 時，額外將 orca/skills/（如 orca-collaboration 及其 references/）選擇性同步至所選目標平台（Antigravity 與 Codex 皆可擔任 Orca Coordinator）。
     - 預設採用安全實體複製（Copy），避免 Windows Junction 在 Codex 掃描與跨磁碟沙盒的潛在問題；可選 -Mode Junction（套用於 Skill 目錄）。
     - 絕不覆寫或刪除無關的第三方 Skills、個人檔案、default.rules 或 config.toml，亦不自動安裝 Orca、agy 或其他外部工具。
     - 預設不覆寫既有全域規範檔（AGENTS.md / GEMINI.md）與 Codex Subagent，須明確傳入開關才比對並先備份後更新。
@@ -140,7 +140,7 @@ function Get-PlatformSkillMap {
         }
     }
 
-    if ($PlatformName -eq 'antigravity' -and $IncludeOrca) {
+    if ($IncludeOrca) {
         $orcaSkillsDir = Join-Path $repoRoot 'orca\skills'
         if (Test-Path -LiteralPath $orcaSkillsDir -PathType Container) {
             foreach ($d in (Get-ChildItem -LiteralPath $orcaSkillsDir -Directory | Sort-Object Name)) {
@@ -424,10 +424,7 @@ $targetsToRun = if ($Target -eq 'all') { @('codex', 'antigravity') } else { @($T
 Write-Output ("=== MySkills 安裝同步{0} ===" -f $(if ($DryRun) { '（Dry Run 預覽，不寫入任何檔案）' } else { '' }))
 Write-Output ("來源儲存庫：$repoRoot")
 Write-Output ("目標根目錄：$effectiveHome")
-Write-Output ("目標平台：$($targetsToRun -join ', ') | 模式：$Mode | Orca 協作 Skill：$(if ($IncludeOrca) { '啟用（Antigravity）' } else { '未選用' })")
-if ($IncludeOrca -and $Target -eq 'codex') {
-    Write-Output '提示：orca-collaboration 僅安裝於預設 Coordinator 平台（Antigravity），不會安裝至 Codex。'
-}
+Write-Output ("目標平台：$($targetsToRun -join ', ') | 模式：$Mode | Orca 協作 Skill：$(if ($IncludeOrca) { '啟用（套用至所選目標平台）' } else { '未選用' })")
 Write-Output ''
 
 foreach ($t in $targetsToRun) {

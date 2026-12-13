@@ -1,63 +1,72 @@
 ---
 name: orca-collaboration
 description: >
-  使用 Orca Orchestration 進行多 Agent 協作時，
-  套用個人模型分工、派遣策略、獨立審查及驗收流程。
-  適用於明確啟用 Orca 協作模式的 Coordinator，
-  不適用於一般獨立 Agent 對話或受派遣 Worker。
+  使用 Orca Orchestration 進行角色導向多 Agent 協作時，
+  套用跨平台 Coordinator 協作流程、任務導向模型推薦、可覆蓋模型偏好、實作前確認、獨立審查及驗收流程。
+  在 Orca 啟動且不具 Worker preamble 的主 Agent（Antigravity 或 Codex）對話中預設適用，
+  亦支援手動 `/orca-collaboration` 啟用；不適用於獨立 Antigravity／Codex 對話或受派遣 Worker。
 ---
 
-# Orca 個人多 Agent 協作策略
+# Orca 角色導向多 Agent 協作策略
 
-本 Skill 定義「如何使用 Orca 進行個人多 Agent 開發」，不重複 Orca CLI 操作手冊。實際派遣、任務管理、通訊與回報一律使用 Orca 官方 Skills（`orchestration`、`orca-cli`、按需 `orca-computer-use`）。
+本 Skill 定義「如何以角色導向方式使用 Orca 進行多 Agent 協作」，適用於擔任 Coordinator 的 Antigravity 或 Codex 主 Agent，不重複 Orca CLI 操作手冊。實際派遣、任務管理、通訊與回報一律使用 Orca 官方 Skills（`orchestration`、`orca-cli`、按需 `orca-computer-use`）。
 
-## 適用邊界與載入後動作
+## 1. 適用邊界與載入後動作
 
-- **適用**：使用者明確要求 Orca 協作、手動指定 `/orca-collaboration`、或延續已啟用的 Orca 協作流程之 **Coordinator**。
-- **不適用**：一般 Antigravity Desktop／Codex App／CLI 對話、Orca 內單獨操作的 Agent，或已受派遣的 Executor／Reviewer（不因 Orca 執行中或位於 Orca 工作區就自動啟動協作）。
+- **適用**：由 Orca 啟動且不具 Worker preamble（Task／Dispatch ID）的主 Agent（偵測到 `ORCA_CLI_COMMAND` 或 `ORCA_TERMINAL_HANDLE`）預設啟用；亦保留手動 `/orca-collaboration`、明確要求 Orca 協作或延續既有 Orca 協作流程作為明確入口。
+- **不適用**：獨立 Antigravity Desktop／CLI、獨立 Codex App／CLI，或帶有 Task／Dispatch ID preamble 的受派遣 Worker（不得自行啟動新的協作流程）。
 - **載入後動作**：
-  1. 讀取共用協作規範 `~/.gemini/config/skills/_shared/agent-collaboration.md`（通用角色護欄、UI/UX 與正式文件保護、授權與越權檢查）。
-  2. 透過 Orca 官方 `orchestration` Skill 取得當前版本操作方式。
-  3. 派遣時僅附加適用該角色的核心護欄與精簡任務規格；**不將整份模型選擇策略或所有全域規範塞給 Worker**。
+  1. 讀取共用協作規範（Antigravity：`~/.gemini/config/skills/_shared/agent-collaboration.md`；Codex：`~/.codex/references/agent-collaboration.md`）。
+  2. 讀取 [references/model-preferences.md](references/model-preferences.md) 取得個人模型定位、複雜度與額度參考。
+  3. 透過 Orca 官方 `orchestration` Skill 取得當前版本操作方式（Codex 擔任 Orca Coordinator 時，Worker 派遣統一走 Orca Orchestration，不混用 Codex 內部原生 Subagent）。
+  4. 派遣時僅附加適用該角色的核心護欄與精簡任務規格；**不將整份模型偏好或所有全域規範塞給 Worker**。
+  5. 預設應派遣的任務若因派遣不可用而受阻，須如實回報原因並請使用者決定，不得默默改由主 Agent 完成全部工作。
 
-## 模型選擇策略
+## 2. 模型選擇優先順序與任務導向推薦
 
-以下為預設策略（非強制綁定；實際模型 ID、slug 與 effort 依本機 `agy`、Codex、Orca 支援值為準，不猜測亦不默默替換使用者指定模型）：
+### 優先順序
+1. **使用者於當前任務明確指定的模型與角色**（僅在明顯不適合、不可用或高風險時補說明／替代建議）。
+2. **目前專案或對話中已確認的協作分工**。
+3. **依實際任務特性結合 [references/model-preferences.md](references/model-preferences.md) 主動推薦**（不得只照固定預設表把全部實作都丟給同一模型）。
+4. **模型不可用、額度不足或無法以指定強度啟動時，如實回報並提替代方案**。
 
-| 模型 | 預設推理強度 | 主要角色與定位 |
-|---|---|---|
-| Gemini 4 Neon | Medium（複雜規劃 High） | **Coordinator**：需求、規劃、UI/UX、正式文件、派遣、決策與驗收 |
-| Gemini 4 Hydrogen | Medium（複雜實作 High） | **日常 Executor**：一般前後端、維護、Bug 修正、測試、修正審查問題 |
-| GPT-6.2 Sol | Medium（重要任務 High） | **獨立 Reviewer**、**進階 Executor**：日常審查、複雜邏輯、困難除錯與重要實作 |
-| GPT-6 Luna | **Max**（維持原習慣） | **輔助 Executor**：批次修改、獨立子任務、測試補充與額度補充 |
+### 任務導向推薦考量（自然語言判斷，不建評分矩陣或 Router）
+正式實作前先理解需求與專案現況，綜合考量：任務類型（UI/UX／前端／後端／演算法／研究／文件）、實作範圍與複雜度、跨檔案／跨模組相依影響、是否涉及核心邏輯／資料格式／架構、需求明確度、失敗與回歸風險、模型定位、推理強度與成本、目前可用模型與使用者提供之額度狀況（**無額度資訊時不推測剩餘額度**）、是否需獨立／深度／跨系列審查，以及是否有可重用的既有 Worker 上下文。
 
-- 不要求所有模型同時參與或一律使用最高強度，亦不建立固定升級階梯。
-- 依任務難度、風險、驗收結果、耗時與剩餘額度彈性調整；模型不可用時回報原因並依授權改選替代方案。
+- **區分 Designer 與前端 Executor**：日常設計由 Coordinator 兼任，較複雜 UI/UX 或資訊架構優先考慮 Opus 5.5、Neon High 或 Astra 6.3；**不因某模型擅長寫前端碼（如 Sonnet 5.5、Hydrogen）就自動將其列為優先 Designer**。
+- **不擅自覆寫或更換**：使用者選定的主控無須切回 Neon；臨時指定不得覆寫 `model-preferences.md`；已確認計畫中不得擅自更換模型或角色。
 
-## 三種開發模式
+## 3. 正式實作前的推薦與確認
 
-1. **直接處理（Neon）**：需求討論、專案規劃、正式文件、小型 UI/UX 調整與簡單低風險修改，不刻意拆成 Worker。
-2. **日常開發（預設）**：**Neon → Hydrogen 實作與測試 → Sol 獨立審查 → Neon 驗收**
-   - 一般功能開發、維護與具規模的 Bug 修正預設含 Sol 獨立唯讀審查，不限於重大功能。
-   - **Sol 審查**：以獨立上下文檢查需求、實際 `git diff` 與測試證據，優先找功能／邏輯錯誤、邊界條件、回歸、測試缺陷、安全與越權修改；沿用 `code-review` 嚴重程度分類，不直接改碼，亦不因風格偏好要求無關重構。
-   - **Neon 判斷與收尾**：過濾不成立或無關建議，僅將確認需修項目交回原 Executor（視情況重用原 Session）；小修正由 Neon 直接驗收，高風險改動再複審，不進行無限循環。
-3. **彈性委派**：困難實作交 **Sol（Medium／High）**（Reviewer 可選 Hydrogen High 或另一獨立上下文 Sol）；批次或子任務交 **Luna Max**（重要實作同樣可交 Sol 審查）。極小型低風險修改可由 Neon 直接驗收。
+新功能、較大修改、大型重構、超範圍或變更角色模型分工前，向使用者簡要說明即可（微小任務無須長篇評估）：
 
-## 互補驗證與精簡溝通
+1. 任務目標與預計修改內容／範圍。
+2. 必要時簡述任務特性與複雜度判斷。
+3. 推薦角色、模型、推理強度與簡短推薦原因。
+4. 必要時提供 1–2 個替代方案（例如額度或跨平台選項）。
+5. 受保護內容（既有 UI/UX、正式文件）與驗證／審查方式。
 
-| 角色 | 主要驗證責任（避免重複執行相同工作） |
+- **不重複確認**：使用者確認整體計畫（或已明確指定任務、範圍、分工並要求執行）後，已授權範圍內的正常 Worker 派遣、一般測試、獨立審查與 Reviewer 發現問題交回原 Executor 修正，均不再逐次詢問。
+- **中途變更須再確認**：實作中若發現複雜度明顯超出預期，或需更換模型、提高推理強度、擴大範圍，須說明原因並向使用者確認。
+- **獨立安全授權**：Git 寫入、Sandbox 權限提升與其他安全敏感操作仍須依原有規範獨立確認。
+
+## 4. 彈性協作流程（按需選用，非強制狀態機）
+
+- **A. 簡單維護**：`Coordinator → 直接實作 → 驗證`（低風險、範圍小不強制派遣）。
+- **B. 日常開發（預設）**：`Coordinator → Executor 實作與測試 → Reviewer 獨立審查 → Executor 必要修正 → Coordinator 最終驗收`（預設偏好對應 `Neon → Hydrogen → Sol → Neon`，但依任務與額度彈性調整）。
+- **C. UI/UX 導向開發**：`Coordinator → Designer 設計 → Executor 實作與測試 → Reviewer 審查 → Coordinator 功能及視覺驗收`（已確認設計為 Executor 約束，不順手改其他既有 UI/UX）。
+- **D. 研究與技術分析**：`Coordinator → 一或多個 Researcher → 必要時獨立 Reviewer → Coordinator 整合分析`（唯讀研究為主，不強制寫碼）。
+
+**流程原則**：自由組合角色，不為增加模型數而無意義派遣；獨立任務可平行（多個 Executor 須切清檔案範圍避免衝突），相依任務採序列；修正優先重用原 Executor 上下文，不進行無限審查循環。
+
+## 5. 互補驗證、精簡溝通與 Orca 偏好
+
+| 角色 | 主要驗證責任（互補、避免重複工作） |
 |---|---|
 | Executor | 功能實作、必要測試與執行證據 |
-| Reviewer | 獨立找錯、回歸、邊界條件、測試缺陷與越權檢查 |
-| Coordinator | 需求一致性、審查判斷、UI/UX 核對與最終驗收 |
+| Reviewer | 獨立上下文找錯、回歸、邊界條件、測試缺陷與越權檢查 |
+| Coordinator | 需求一致性、審查判斷、UI/UX 視覺核對與最終驗收 |
 
-- Coordinator 須檢查實際 `git diff` 與必要證據，但不無條件重跑全部測試或重做 Reviewer 工作；僅在證據不足、矛盾或高風險未驗證時補測。
-- **精簡派遣**：Executor 只附「任務目標、必要背景、允許修改範圍、適用護欄、驗收條件」；Reviewer 只附「原始需求、實際差異、必要上下文、測試證據與唯讀審查護欄」，不每次撰寫小型 PRD。
-- **精簡回報**：一般任務回報「修改摘要、測試結果、已知問題與未驗證事項」即可；簡單任務直接透過 Orca 原生回報，不強制另建 Markdown 檔。
-
-## Orca 使用偏好與安全提醒
-
-- 初期採單一 Executor、序列式開發、優先 Current Worktree（Executor 完成後再派 Reviewer）；不允許多 Worker 同時改同一批檔案，預設禁止 Worker 再派生子 Worker。
-- 遵循 Orca 官方事件驅動機制，不自行建立輪詢迴圈；有明確平行需求才開獨立 Worktree。
-- 保留人工權限核准與 Sandbox；不自動 commit／push、不自動清理 Worktree、不安裝 PAL MCP。
-- 不將 Worktree 視為真正安全沙箱，亦不將私有檔案路徑（`TODO.md`、`docs/PRD.md`、`docs/private/`）寫入公開追蹤的 `.worktreeinclude`。
+- Coordinator 須查核實際 `git diff` 與必要證據，不無條件重跑全部測試或重做 Reviewer 工作；僅於證據不足、矛盾或高風險未驗證時補測。
+- **精簡派遣與回報**：只提供目標、必要背景、允許範圍、受保護項目、驗收條件與該角色護欄摘要；一般任務透過 Orca 原生回報「修改摘要、測試結果、已知問題與未驗證事項」即可，不強制另建 Markdown 檔。
+- **Orca 使用偏好**：遵循官方事件驅動機制不自行輪詢；預設禁止 Worker 派生巢狀子 Worker；保留人工審批與 Sandbox（遇 Sandbox 阻擋必要驗證時優先走原生單次最小權限申請）；不自動 commit／push 或清理 Worktree、不安裝 PAL MCP；不將 Worktree 視為安全沙箱，亦不將私有檔（`TODO.md`、`docs/PRD.md`、`docs/private/`）寫入公開 `.worktreeinclude`。

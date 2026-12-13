@@ -23,7 +23,9 @@
 ├── orca/
 │   └── skills/
 │       └── orca-collaboration/
-│           └── SKILL.md            # Orca 專用個人模型分工、開發流程與使用偏好
+│           ├── SKILL.md                    # 角色導向協作流程、模型選擇優先序與確認機制
+│           └── references/
+│               └── model-preferences.md    # 獨立可覆蓋的個人預設模型與推理強度偏好
 ├── install.ps1
 ├── AGENTS.md                       # 僅管理 MySkills 儲存庫本身
 ├── .gitignore
@@ -34,8 +36,8 @@
 | 層級 | 負責內容 |
 |---|---|
 | `codex/AGENTS.md`、`antigravity/GEMINI.md` | 各平台一般獨立開發規範、原生提問工具與安全底線 |
-| `shared/rules/agent-collaboration.md` | 不綁定模型與工具的通用角色職責、UI/UX 與正式文件保護、授權與驗收標準 |
-| `orca/skills/orca-collaboration/SKILL.md` | 個人多模型分工（Neon／Hydrogen／Sol／Luna Max）、三種開發模式（預設 `Neon → Hydrogen → Sol → Neon`）與 Orca 使用偏好 |
+| `shared/rules/agent-collaboration.md` | 不綁定模型與工具的 5 角色職責（Coordinator／Designer／Executor／Reviewer／Researcher）、UI/UX 與正式文件保護、授權、Sandbox 與驗收標準 |
+| `orca/skills/orca-collaboration/` | 角色導向彈性協作流程（預設日常 `Coordinator → Executor → Reviewer → Coordinator`）、實作前確認機制，以及可覆蓋的個人模型偏好（`references/model-preferences.md`） |
 | Orca 官方 Skills（`orchestration`、`orca-cli`、`orca-computer-use`） | 實際派遣、任務管理、通訊與回報（由官方獨立安裝與維護，本儲存庫不複製） |
 
 ## Skill 列表與來源
@@ -50,10 +52,10 @@
 | `manage-project-docs` | `codex/`、`antigravity/` | 自行撰寫 | 盤點與分類 `docs/` 獨立公開價值；各平台適配原生互動確認 |
 | `manage-project-git` | `codex/`、`antigravity/` | 自行撰寫 | 安全初始化 Git、檢查機密與私有路徑、精確提交推送；各平台適配互動與沙盒邊界 |
 | `manage-project-handoff` | `codex/`、`antigravity/` | 自行撰寫 | 維護單一私有短期交接快照 `docs/private/HANDOFF.md` |
-| `orca-collaboration` | `orca/skills/` | 自行撰寫 | 選用；明確啟用 Orca 多 Agent 協作時，供 Coordinator 按需載入個人分工與流程 |
+| `orca-collaboration` | `orca/skills/` | 自行撰寫 | 選用；在 Orca 主 Agent 對話預設啟用（亦支援手動 `/orca-collaboration`），提供角色導向協作、可覆蓋模型偏好與實作前確認 |
 | `ui-ux-pro-max` | 外部安裝 | 外部 Skill | 來自 [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)，需另行安裝 |
 
-除上表明確標示的外部或改作 Skill 外，其餘 Skill 均為本儲存庫作者自行撰寫。詳細 Orca 模型選擇、互補驗證與使用偏好以 [orca/skills/orca-collaboration/SKILL.md](orca/skills/orca-collaboration/SKILL.md) 為準。
+除上表明確標示的外部或改作 Skill 外，其餘 Skill 均為本儲存庫作者自行撰寫。詳細協作流程與模型偏好請見 [orca/skills/orca-collaboration/SKILL.md](orca/skills/orca-collaboration/SKILL.md) 與 [references/model-preferences.md](orca/skills/orca-collaboration/references/model-preferences.md)。
 
 ## 安裝與啟用
 
@@ -68,7 +70,7 @@
 # 僅安裝核心 Skills 與共用協作規範（不含 orca-collaboration）
 .\install.ps1 -Target all
 
-# 選擇性加裝 orca-collaboration 至 Antigravity（預設 Coordinator 平台）
+# 選擇性加裝 orca-collaboration（含 references/model-preferences.md）至所選目標平台
 .\install.ps1 -Target all -IncludeOrca -DryRun
 .\install.ps1 -Target all -IncludeOrca
 
@@ -78,7 +80,7 @@
 
 **安裝位置與安全保護：**
 
-- **Skills**：Codex 對應 `%USERPROFILE%\.codex\skills\`；Antigravity 對應 `%USERPROFILE%\.gemini\config\skills\`（同名以平台專用覆蓋 `shared/`；`-IncludeOrca` 僅將 `orca-collaboration` 安裝至 Antigravity，不強制裝至 Codex）。
+- **Skills**：Codex 對應 `%USERPROFILE%\.codex\skills\`；Antigravity 對應 `%USERPROFILE%\.gemini\config\skills\`（同名以平台專用覆蓋 `shared/`；`-IncludeOrca` 會將 `orca-collaboration` 及其 `references/` 同步至所選目標平台，讓 Antigravity 與 Codex 皆可擔任 Coordinator）。
 - **共用協作規範**：同步 `shared/rules/agent-collaboration.md` 至 `%USERPROFILE%\.codex\references\` 與 `%USERPROFILE%\.gemini\config\skills\_shared\`（位於 Antigravity 允許讀取範圍內且不含 `SKILL.md`，不干擾單獨對話或 Codex `.rules` 目錄）。
 - **預設模式（`Copy`）**：採實體目錄複製（可選 `-Mode Junction`）；絕不覆寫或刪除第三方 Skills（如 `ui-ux-pro-max`）、未知自訂 Skills、`config.toml` 或 `default.rules`，且預設不覆寫全域規範（須加 `-IncludeGlobalRules`／`-IncludeCodexAgents` 才會先 `.bak` 備份後更新）。
 
@@ -94,10 +96,13 @@ npx skills add https://github.com/stablyai/orca --skill orca-cli --global
 npx skills add https://github.com/stablyai/orca --skill orca-computer-use --global
 ```
 
-3. **啟用方式**：一般獨立對話不會啟動 Orca 協作；需要協作時於 Coordinator 對話明確要求 Orca 協作或手動呼叫 `/orca-collaboration`（詳細策略見 [orca-collaboration/SKILL.md](orca/skills/orca-collaboration/SKILL.md)）。
+3. **啟用與角色協作方式**：
+   - **自動啟用與獨立隔離**：在 Orca 啟動且不具 Worker preamble 的主 Agent 對話中預設啟用 `orca-collaboration`（亦支援手動 `/orca-collaboration`）；一般獨立 Antigravity／Codex 對話不受干擾。
+   - **角色導向、任務推薦與臨時指定模型**：角色（Coordinator／Designer／Executor／Reviewer／Researcher）與模型解耦，並區分 Designer 與前端 Executor。個人模型定位（Neon、Hydrogen、Sonnet 5.5、Opus 5.5、Astra 6.3、Sol、Luna Max）、複雜度與額度參考維護於 [references/model-preferences.md](orca/skills/orca-collaboration/references/model-preferences.md)。Coordinator 會依實際任務特性主動推薦分工與理由，亦可於對話中直接臨時指定模型（不覆寫預設偏好檔）。
+   - **正式實作前一次確認**：新功能或較大修改實作前，Coordinator 會簡要說明目標、範圍、推薦角色與模型理由、替代方案、受保護項目與驗證方式；確認一次即涵蓋該計畫內的正常派遣與審查修正（Git 寫入與 Sandbox 權限仍獨立授權）。
 
 > [!NOTE]
-> 已於本機 Windows 環境搭配 `agy` CLI 與 Orca Desktop 驗證預設日常協作流程（`Neon → Hydrogen → Sol → Neon`、重用 Executor、UI/UX 與正式文件護欄及沙盒限制）；其他進階情境（如多 Worktree 平行開發與遠端執行）可依實際需求逐步驗證。
+> 已於本機 Windows 環境搭配 `agy` CLI 與 Orca Desktop 驗證預設日常協作流程（`Neon → Hydrogen → Sol → Neon`、重用 Executor、UI/UX 與正式文件護欄、Orca 內建瀏覽器與 Sandbox 單次最小權限核准）；本次新增的任務導向推薦、Codex 擔任 Orca Coordinator、GPT-6.3 Astra 與 Claude Sonnet／Opus 跨廠牌派遣可依實際任務逐步實測。
 
 ### 3. Codex 選用設定：非 Plan 模式同輪提問
 
@@ -119,4 +124,4 @@ default_mode_request_user_input = true
 | 共用協作規範路徑 | `%USERPROFILE%\.codex\references\agent-collaboration.md` | `%USERPROFILE%\.gemini\config\skills\_shared\agent-collaboration.md` |
 | 原生多選提問 | `request_user_input` | `ask_question`（簡單確認／授權走一般對話） |
 | 獨立模式 Subagent | `agents/luna-worker.toml`（Luna Max） | 原生子代理工具 |
-| Orca 協作定位 | Worker 模式遵循共用護欄且不派生內部 Subagent | 按需載入 `orca-collaboration` 擔任 Coordinator |
+| Orca 協作定位 | 主 Agent 可預設載入 `orca-collaboration` 擔任 Coordinator（統一走 Orca 派遣）；Worker 模式遵守共用護欄且不派生子代理 | Orca 主 Agent 預設載入 `orca-collaboration` 擔任 Coordinator（獨立模式不受影響） |
