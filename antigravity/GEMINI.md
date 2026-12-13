@@ -12,7 +12,7 @@
 - **Worker 模式（優先判定）**：若對話初始 prompt 帶有 Orca Worker preamble（含 Task ID 與 Dispatch ID），則視為受派遣 Worker，**不載入 `orca-collaboration`**，亦不自行啟動新的協作流程，僅遵守共用協作規範 `~/.gemini/config/skills/_shared/agent-collaboration.md` 與本次任務授權。
 - **Orca 主 Agent（預設協作）vs. 獨立模式**：
   - 除 Worker 外，遇程式實作、Bug 修正、跨模組開發，或使用者手動指定 `/orca-collaboration` 時，若本對話尚未確認環境，先做一次輕量唯讀檢查確認環境變數 `ORCA_CLI_COMMAND` 或 `ORCA_TERMINAL_HANDLE` 是否存在（每對話最多確認一次；純討論、需求確認或文件維護無須檢查）。
-  - **處於 Orca 環境（或使用者明確要求／呼叫 `/orca-collaboration`）**：預設載入 `orca-collaboration` Skill 並啟用協作策略。討論、需求確認、規劃、正式文件維護與極小型低風險修改仍可直接處理；一般功能開發、Bug 修正與跨模組修改預設採用協作流程。若派遣不可用，須如實回報原因，不得默默改由主 Agent 完成全部工作。
+  - **處於 Orca 環境（或使用者明確要求／呼叫 `/orca-collaboration`）**：預設載入 `orca-collaboration` Skill 並確認其與官方 `orchestration` Skill 及必要派遣能力均可用。討論、需求確認、規劃、正式文件維護與極小型低風險修改仍可直接處理；一般功能開發、Bug 修正與跨模組修改預設採用協作流程。若缺少必要 Skill、派遣不可用或受阻，須如實回報原因與可行處理方式，不得宣稱已啟用協作卻未派遣，亦不得未經確認默默改由主 Agent 完成原本預計委派的全部工作。
   - **非 Orca 環境（無上述變數）**：維持獨立使用模式，直接運用 Antigravity 原生能力，不主動啟動 Orca Orchestration。
 
 ## 基本工作與實作原則
@@ -44,6 +44,7 @@
 - 取得明確且有效的回答前，不執行依賴該答案的動作，但可繼續不受影響的唯讀檢查；預選、取消、空回答或逾時一律不視為同意。
 - 已授權範圍內的內容或方案選擇，不等同新增操作授權；涉及擴大修改範圍、Git 提交／推送、刪除既有資料，或 Antigravity 系統權限批准（如沙盒外執行、工作區外存取）時，須另行明確確認，不得擴大原有授權範圍。
 - 若提問工具不可用或不適用該類提問，退回一般對話等待使用者明確回覆。
+- **Orca Worker 模式例外**：受派遣的 Orca Worker 遇需求澄清、設計疑問、超出授權範圍或其他必要決策時，改透過 Orca 官方通訊／回報機制向 Coordinator 詢問，不直接呼叫使用者內容決策工具（`ask_question`），由 Coordinator 判斷是否需再向使用者確認；平台原生 Sandbox 或系統權限核准仍依平台要求處理，不得由 Coordinator 代替使用者批准。
 
 ## 資料結構與向後相容
 

@@ -1,4 +1,4 @@
-# MySkills — Cross-Platform Workflow Skills & On-Demand Multi-Agent Collaboration
+# MySkills
 
 [繁體中文](README.md)
 
@@ -80,7 +80,7 @@ Use the root [install.ps1](install.ps1) script (PowerShell on Windows):
 
 **Target paths and safeguards:**
 
-- **Skills**: `%USERPROFILE%\.codex\skills\` for Codex and `%USERPROFILE%\.gemini\config\skills\` for Antigravity (platform-specific entries override `shared/`; `-IncludeOrca` syncs `orca-collaboration` and its `references/` to the selected targets so both Antigravity and Codex can act as Coordinators).
+- **Skills & overwrite behavior**: `%USERPROFILE%\.codex\skills\` for Codex and `%USERPROFILE%\.gemini\config\skills\` for Antigravity (platform-specific entries override `shared/`). Syncing a managed skill replaces the same-named target folder with the repository version; save any personal edits back into this repo or keep a separate copy. `-IncludeOrca` syncs `orca-collaboration` and its `references/` to selected targets; omitting `-IncludeOrca` simply skips installing/updating it without removing a previously installed copy.
 - **Shared collaboration rules**: Syncs `shared/rules/agent-collaboration.md` to `%USERPROFILE%\.codex\references\` and `%USERPROFILE%\.gemini\config\skills\_shared\` (inside Antigravity's readable skills tree without `SKILL.md`, avoiding standalone chat interference or Codex's `.rules` directory).
 - **Default sync mode (`Copy`)**: Uses physical directory copies (`-Mode Junction` optional); never overwrites or removes unrelated third-party skills (such as `ui-ux-pro-max`), unknown custom skills, `config.toml`, or `default.rules`, and protects global rules unless `-IncludeGlobalRules` / `-IncludeCodexAgents` is explicitly passed (creating `.bak` backups first).
 
@@ -98,11 +98,11 @@ npx skills add https://github.com/stablyai/orca --skill orca-computer-use --glob
 
 3. **Activation & Role-Based Collaboration**:
    - **Auto-enable with standalone isolation**: Enabled by default in Orca primary Agent chats without a Worker preamble (manual `/orca-collaboration` remains supported); standalone Antigravity and Codex chats are unaffected.
-   - **Role-based, task-driven recommendations & inline overrides**: Roles (Coordinator / Designer / Executor / Reviewer / Researcher) are decoupled from models, separating Designer from frontend Executor. Model guidance (Neon, Hydrogen, Sonnet 5.5, Opus 5.5, Astra 6.3, Sol, Luna Max), complexity references, and quota-aware principles live in [references/model-preferences.md](orca/skills/orca-collaboration/references/model-preferences.md). Coordinators proactively recommend roles/models with rationale, and inline overrides never overwrite the defaults file.
-   - **Single pre-implementation confirmation**: Before starting new features or larger changes, the Coordinator briefly summarizes goal, scope, recommended roles/models with rationale, alternatives, protected items, and verification. One approval covers routine dispatches and review fixes within scope (Git writes and sandbox elevations still require separate approval).
+   - **Role-based, task-driven recommendations & inline overrides**: Roles (Coordinator / Designer / Executor / Reviewer / Researcher) are decoupled from models, with personal preferences, complexity, and quota principles centralized in [references/model-preferences.md](orca/skills/orca-collaboration/references/model-preferences.md). Coordinators proactively recommend models per task, and inline overrides (or pre-approved fallback models) never modify the defaults file.
+   - **Single pre-implementation confirmation**: Before starting new features or larger changes, the Coordinator briefly summarizes goal, scope, recommended roles/models with rationale, optional fallback, protected items, and verification. One approval covers routine dispatches, review fixes, and pre-approved fallback switches within scope (Git writes and sandbox elevations still require separate approval). Cross-platform Coordinator handoffs can use `manage-project-handoff` to record collaboration context and reference IDs.
 
 > [!NOTE]
-> The default daily collaboration workflow (`Neon → Hydrogen → Sol → Neon`, Executor session reuse, UI/UX and formal-doc guardrails, Orca embedded browser, and single-action sandbox approval) has been verified locally on Windows with `agy` CLI and Orca Desktop; the newly added task-driven recommendations, Codex as Orca Coordinator, and GPT-6.3 Astra / Claude Sonnet & Opus cross-vendor runs can be validated incrementally as needed.
+> The default daily collaboration workflow (`Neon → Hydrogen → Sol → Neon`, Executor session reuse, UI/UX and formal-doc guardrails, Orca embedded browser, and single-action sandbox approval) has been verified locally on Windows with `agy` CLI and Orca Desktop; Codex as Orca Coordinator, Claude/Astra Workers, fallback switching, and cross-platform Coordinator handoffs remain to be validated in live runs.
 
 ### 3. Optional Codex Setting: Same-Turn Questions Outside Plan Mode
 

@@ -4,12 +4,12 @@
 
 - 使用台灣繁體中文撰寫回覆、文件與 commit message；程式碼識別字保留原文。
 - 修改前理解相關需求、架構與現有實作，分析深度與任務複雜度相稱。
-- 遵守本次範圍，保留有效人工內容、使用者既有及無關修改；工作樹不必乾淨，重疊修改無法安全隔離時回報。
+- 採取最小必要修改原則，遵守本次任務範圍，保留有效人工內容、使用者既有及無關修改，以及已完成或經使用者確認的 UI/UX；不順手進行無關重構、功能擴充或技術債處理，發現其他改善機會時先提出建議，並避免建立不必要的文件、流程與抽象架構；工作樹不必乾淨，重疊修改無法安全隔離時回報。
 - 重要設計決策簡要說明原因與取捨；回覆精簡、聚焦重點。
 - **Orca Worker 模式（優先判定）**：若本對話初始 prompt 帶有 Orca Worker preamble（含 Task ID 與 Dispatch ID），則視為受派遣 Worker（Executor、Reviewer、Designer、Researcher 等），**不載入 `orca-collaboration`**，預設**不得再派生內部 Subagent 或巢狀 Worker**，並嚴格遵守本次任務授權與共用協作規範（`~/.codex/references/agent-collaboration.md`：最小必要修改、既有 UI/UX 保護、正式文件保護、Reviewer 唯讀、Git 安全限制）。
 - **Orca 主 Agent（Coordinator）vs. 獨立使用模式**：
   - 除上述 Worker 外，遇程式實作、Bug 修正、跨模組開發或使用者指定 `orca-collaboration` 時，若本對話尚未確認環境，先做一次輕量唯讀檢查確認 `ORCA_CLI_COMMAND` 或 `ORCA_TERMINAL_HANDLE` 是否存在（每對話最多一次；純討論、需求確認或文件維護無須檢查）。
-  - **處於 Orca 環境（或使用者明確要求／呼叫 `orca-collaboration`）**：預設載入 `orca-collaboration` Skill 擔任 Coordinator，透過 Orca 官方 `orchestration` 派遣 Worker（此時不再混用 Codex 內部原生 Subagent 避免雙重巢狀；若派遣不可用須如實回報原因，不得默默包辦全部工作）。
+  - **處於 Orca 環境（或使用者明確要求／呼叫 `orca-collaboration`）**：預設載入 `orca-collaboration` Skill 擔任 Coordinator，並確認其與官方 `orchestration` Skill 及必要派遣能力可用，統一透過 Orca Orchestration 派遣 Worker（此時不再混用 Codex 內部原生 Subagent 避免雙重巢狀）。若缺少必要 Skill、派遣不可用或受阻，須如實回報原因與可行處理方式，不得宣稱已啟用協作卻未派遣，亦不得未經確認默默包辦全部工作。
   - **獨立使用模式（非 Orca 環境）**：依任務需求決定是否將範圍明確的程式碼實作委派給 `gpt-6-luna`、`max` reasoning effort 的原生 worker（避免不必要派生），相近工作優先複用；主代理界定範圍、審查實際差異與驗證證據，不只依完成回報驗收。指定能力不可用時回報，不默默替換。
 - Skill 按需求使用，不自動串接無關流程或重寫無關文件。
 
@@ -27,7 +27,7 @@
 - 必要澄清或決策優先使用 `request_user_input`，依問題選擇選項或自由輸入，取得有效回答後接續同輪執行；已確認或低風險事項不反覆詢問。
 - 未確認前不執行依賴該答案的動作，可繼續不受影響的唯讀檢查；預選、取消、空回答或逾時不視為同意。
 - 已授權範圍內的內容／方案選擇不等同新增操作授權，不僅因工具禁止權限請求就退回對話。只有工具不可用或明確禁止該類提問時才退回一般對話等待；新增操作授權與系統權限批准另行處理，不擴大原有範圍。
-- **Orca Worker 模式例外**：於 Orca 明確派遣為 Worker 時，遇疑問或超出授權範圍不呼叫使用者互動提問工具，改透過 Orca 官方提問與回報機制向 Coordinator 請示並等待回覆。
+- **Orca Worker 模式例外**：於 Orca 明確派遣為 Worker 時，遇需求澄清、設計疑問、超出授權範圍或其他必要決策不直接呼叫使用者內容決策工具（`request_user_input`），改透過 Orca 官方提問與回報機制向 Coordinator 請示並等待回覆；平台原生 Sandbox 或系統權限核准仍依平台要求處理，不得由 Coordinator 代替使用者批准。
 
 ## 資料結構與向後相容
 

@@ -7,8 +7,8 @@
 | 角色 | 預設偏好 | 替代或進階選項 |
 |---|---|---|
 | Coordinator | Gemini 4 Neon (Medium) | GPT-6.3 Astra、Claude Opus 5.5、GPT-6.2 Sol |
-| Designer | Coordinator 兼任、Neon | Claude Opus 5.5、GPT-6.3 Astra |
-| Executor | Gemini 4 Hydrogen (Medium) | Claude Sonnet 5.5、GPT-6.2 Sol、GPT-6 Luna (Max)、GPT-6.3 Astra、Claude Opus 5.5 |
+| Designer | Coordinator 兼任、Neon | Claude Opus 5.5、GPT-6.3 Astra（日常由 Coordinator 兼任；複雜 UI/UX 或資訊架構優先考慮這三者） |
+| Executor | Gemini 4 Hydrogen (Medium) | Claude Sonnet 5.5、GPT-6.2 Sol、GPT-6 Luna (Max)、GPT-6.3 Astra、Claude Opus 5.5（Sonnet 與 Hydrogen 主責設計落地與程式碼實作） |
 | Reviewer | GPT-6.2 Sol (Medium) | Claude Opus 5.5、GPT-6.3 Astra |
 | Researcher | 依任務特性選擇 | Neon、Claude Opus 5.5、GPT-6.3 Astra |
 
