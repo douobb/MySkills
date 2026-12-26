@@ -4,12 +4,12 @@
 
 This repository maintains personal project-workflow Skills, concise platform global rules, and multi-agent collaboration guardrails for **Codex** and **Google Antigravity**. Both platforms work independently; when collaborating across models in [Orca](https://github.com/stablyai/orca), official Orca Skills handle native dispatch and messaging while this repository provides the optional `orca-collaboration` preferences and safety guardrails.
 
-## Four-Directory Architecture & Responsibilities
+## Five-Directory Architecture & Responsibilities
 
 ```text
 .
 ├── shared/
-│   ├── skills/                     # 5 cross-platform workflow Skills
+│   ├── skills/                     # 6 cross-platform workflow Skills (including project-context)
 │   └── rules/
 │       └── agent-collaboration.md  # Multi-agent guardrails (scope, UI/UX, docs, review & safety)
 ├── codex/
@@ -26,6 +26,10 @@ This repository maintains personal project-workflow Skills, concise platform glo
 │           ├── SKILL.md                    # Task-driven model recommendation, pre-work check & preferences
 │           └── references/
 │               └── model-preferences.md    # Overridable personal model & quota reference
+├── Obsidian/
+│   ├── AGENTS.md                   # Authoritative Obsidian Vault Steward Agent instructions
+│   ├── README.md                   # Vault architecture, deployment guide & roadmap
+│   └── templates/                  # Core project and cross-project knowledge templates
 ├── install.ps1
 ├── AGENTS.md                       # Governs only the MySkills repository itself
 ├── .gitignore
@@ -38,6 +42,7 @@ This repository maintains personal project-workflow Skills, concise platform glo
 | `codex/AGENTS.md`, `antigravity/GEMINI.md` | Standalone daily development preferences, native prompting tools, safety baselines, and concise Orca entry |
 | `shared/rules/agent-collaboration.md` | Cross-platform multi-agent guardrails (minimal edits, UI/UX & formal-doc protection, independent read-only review, approvals, lightweight overrun checks) |
 | `orca/skills/orca-collaboration/` | Optional personal collaboration policy: task-driven model recommendation, single pre-work confirmation, and overridable model preferences (`references/model-preferences.md`) |
+| `Obsidian/` | Authoritative Obsidian Vault Steward Agent rules, architecture docs, and core templates (paired with the shared `project-context` Skill) |
 | Official Orca Skills (`orchestration`, `orca-cli`, `orca-computer-use`) | Native dispatch, task tracking, messaging, Q&A, and reporting (installed and maintained upstream, never forked here) |
 
 ## Skills & Sources
@@ -49,6 +54,7 @@ This repository maintains personal project-workflow Skills, concise platform glo
 | `write-project-todo` | `shared/skills/` | Authored for this repository | Creates or incrementally updates a private-by-default `TODO.md` checklist |
 | `write-project-readme` | `shared/skills/` | Authored for this repository | Synchronizes Traditional Chinese and English README files from verified facts |
 | `code-review` | `shared/skills/` | External skill with personal modifications | Original source currently unconfirmed; read-only code review including independent multi-agent checks |
+| `project-context` | `shared/skills/` | Authored for this repository | Connects project Agents to a personal Obsidian Vault for on-demand context loading, project progress/decision updates, research synthesis, and doc migration (own project folder only; no Vault Git sync) |
 | `manage-project-docs` | `codex/`, `antigravity/` | Authored for this repository | Inventories and classifies `docs/` for independent public readability; adapted per platform |
 | `manage-project-git` | `codex/`, `antigravity/` | Authored for this repository | Safely initializes Git, scans secrets/private paths, commits, and pushes; adapted for each platform's prompts and sandbox |
 | `manage-project-handoff` | `codex/`, `antigravity/` | Authored for this repository | Maintains a single private short-term snapshot at `docs/private/HANDOFF.md` |
@@ -59,7 +65,7 @@ Except for the skills explicitly marked as external or adapted above, all remain
 
 ## Installation and Activation
 
-### 1. Install MySkills (8 Core Skills Require No Orca Dependency)
+### 1. Install MySkills (9 Core Skills Require No Orca Dependency)
 
 Use the root [install.ps1](install.ps1) script (PowerShell on Windows):
 

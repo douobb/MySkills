@@ -15,7 +15,7 @@
 
 ## 安全與驗證
 
-- 不揭露憑證、個資或私有規劃；`TODO.md`、`docs/PRD.md`、`docs/private/` 預設私有。公開特定 PRD／TODO 須明確授權並先檢查內容；`HANDOFF` 不直接公開。
+- 不揭露憑證、個資或私有規劃；`TODO.md`、`docs/PRD.md`、`docs/private/` 預設私有。公開特定 PRD／TODO 須明確授權並先檢查內容；`HANDOFF` 不直接公開。若專案採用個人 Obsidian Vault 集中管理私人脈絡與規劃，按需使用 `project-context` Skill 讀寫自身專案目錄（不執行 Vault Git 同步）。
 - 未經明確授權不得 commit、push、執行破壞性 Git 操作或改寫歷史（詳見 `manage-project-git` Skill）。
 - 辨識相關既有測試，依風險執行必要驗證；如實回報既有失敗與未驗證範圍。
 - 禁止未經授權繞過安全限制；遇 Sandbox 阻擋必要驗證、瀏覽器檢查、本機伺服器或原生工具操作時，優先透過平台原生機制申請單次最小範圍權限，僅於使用者拒絕或平台不支援時回報限制。

@@ -4,12 +4,12 @@
 
 本儲存庫管理 **Codex** 與 **Google Antigravity** 的個人專案工作流 Skills、精簡全域規範與多 Agent 協作護欄。兩平台皆可獨立運作；在 [Orca](https://github.com/stablyai/orca) 進行多模型協作時，由 Orca 官方 Skills 負責原生派遣與通訊，本儲存庫僅提供選用的 `orca-collaboration` 個人模型偏好與品質護欄。
 
-## 四目錄架構與責任分工
+## 五目錄架構與責任分工
 
 ```text
 .
 ├── shared/
-│   ├── skills/                     # 5 個跨平台共用工作流 Skills
+│   ├── skills/                     # 6 個跨平台共用工作流 Skills（含 project-context）
 │   └── rules/
 │       └── agent-collaboration.md  # 多 Agent 協作護欄（修改範圍、UI/UX、文件、審查與安全）
 ├── codex/
@@ -26,6 +26,10 @@
 │           ├── SKILL.md                    # 個人任務導向模型推薦、實作前確認與協作偏好
 │           └── references/
 │               └── model-preferences.md    # 獨立可覆蓋的個人模型與額度參考
+├── Obsidian/
+│   ├── AGENTS.md                   # Obsidian 個人知識中樞總管 Agent 規範（權威來源）
+│   ├── README.md                   # Vault 架構、部署方式與建置 Roadmap
+│   └── templates/                  # 核心專案與跨專案知識範本
 ├── install.ps1
 ├── AGENTS.md                       # 僅管理 MySkills 儲存庫本身
 ├── .gitignore
@@ -38,6 +42,7 @@
 | `codex/AGENTS.md`、`antigravity/GEMINI.md` | 各平台一般開發偏好、原生提問工具、安全底線與精簡 Orca 協作入口 |
 | `shared/rules/agent-collaboration.md` | 跨平台多 Agent 協作護欄（最小修改、UI/UX 與正式文件保護、獨立唯讀審查、授權與輕量越權檢查） |
 | `orca/skills/orca-collaboration/` | 選用個人協作策略：任務導向模型推薦、實作前一次確認與可覆蓋模型偏好（`references/model-preferences.md`） |
+| `Obsidian/` | 個人 Obsidian 知識中樞總管 Agent 規範、架構說明與核心範本（搭配 `project-context` 共用 Skill） |
 | Orca 官方 Skills（`orchestration`、`orca-cli`、`orca-computer-use`） | 原生派遣、任務管理、通訊、提問與回報（由官方獨立安裝維護，本儲存庫不複製） |
 
 ## Skill 列表與來源
@@ -49,6 +54,7 @@
 | `write-project-todo` | `shared/skills/` | 自行撰寫 | 建立或增量更新預設私有的 `TODO.md` 實作清單 |
 | `write-project-readme` | `shared/skills/` | 自行撰寫 | 依儲存庫事實同步維護繁體中文與英文 README |
 | `code-review` | `shared/skills/` | 外部 Skill 經個人微調 | 原始來源目前未確認；純唯讀審查，並支援多 Agent 獨立審查檢核 |
+| `project-context` | `shared/skills/` | 自行撰寫 | 連接個人 Obsidian Vault：按需讀取專案脈絡與跨專案知識、更新自身專案進度與決策、整理研究與遷移文件（不執行 Vault Git 同步） |
 | `manage-project-docs` | `codex/`、`antigravity/` | 自行撰寫 | 盤點與分類 `docs/` 獨立公開價值；各平台適配原生互動確認 |
 | `manage-project-git` | `codex/`、`antigravity/` | 自行撰寫 | 安全初始化 Git、檢查機密與私有路徑、精確提交推送；各平台適配互動與沙盒邊界 |
 | `manage-project-handoff` | `codex/`、`antigravity/` | 自行撰寫 | 維護單一私有短期交接快照 `docs/private/HANDOFF.md` |
@@ -59,7 +65,7 @@
 
 ## 安裝與啟用
 
-### 1. 安裝 MySkills（核心 8 個 Skills 不依賴 Orca）
+### 1. 安裝 MySkills（核心 9 個 Skills 不依賴 Orca）
 
 使用根目錄 [install.ps1](install.ps1)（PowerShell，Windows）：
 

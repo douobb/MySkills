@@ -21,7 +21,7 @@
 
 ## 文件、隱私與 Git 安全
 
-- 區分長期規範、`docs/PRD.md`、`TODO.md`、`docs/private/HANDOFF.md` 與公開文件（`README.md`／`README.en.md`），僅更新本次受影響且經授權的文件。
+- 區分長期規範、`docs/PRD.md`、`TODO.md`、`docs/private/HANDOFF.md` 與公開文件（`README.md`／`README.en.md`），僅更新本次受影響且經授權的文件。若專案採用個人 Obsidian Vault 集中管理私人脈絡與規劃，按需使用 `project-context` Skill 讀寫自身專案目錄（不執行 Vault Git 同步）。
 - 不揭露憑證、個資或私有規劃；`TODO.md`、`docs/PRD.md`、`docs/private/` 預設私有且不納入公開追蹤。公開特定 PRD／TODO 須明確授權並先檢查內容；`HANDOFF` 不直接公開。
 - 公開文件只保留具閱讀價值的內容，不提及私有／被忽略文件或未公開規劃（必要安裝與忽略教學除外，但不揭露真實私有內容）；中英文 README 維持語意同步。
 - 未經明確授權不得執行 `git commit`、`git push`、破壞性 Git 操作或改寫歷史（詳見 `manage-project-git` Skill）。
