@@ -5,7 +5,7 @@ description: 根據需求、現況與既有 TODO.md 建立或增量更新預設�
 
 # 撰寫專案 TODO
 
-預設輸出根目錄 `TODO.md`。依目前明確指示、PRD 有效需求與程式碼／測試證據規劃；PRD 缺失時仍可建立有限清單，但列出資訊缺口，不虛構需求。
+預設輸出根目錄 `TODO.md`（若專案已導入個人 Obsidian Vault，先透過 `project-context` 定位規劃／Roadmap／TODO 權威來源，避免於原專案重建已遷移的 `TODO.md`）。依目前明確指示、PRD 有效需求與程式碼／測試證據規劃；PRD 缺失時仍可建立有限清單，但列出資訊缺口，不虛構需求。
 
 ## 粒度與更新
 
@@ -46,7 +46,7 @@ description: 根據需求、現況與既有 TODO.md 建立或增量更新預設�
 
 寫入前檢查 `.gitignore` 及 TODO 的 tracked／staged 狀態；有可用 upstream 或指定推送目標時也核對本機 outgoing commits，無法判定則回報限制。無明確公開授權而已 tracked、staged 或待推送時停止並回報，不自行取消追蹤或改寫歷史。
 
-預設保留獨立規則 `TODO.md`，缺少時增量補上並核對忽略狀態，不覆寫其他規則。`.gitignore` 不會解除追蹤或清除歷史。公開特定 TODO 須明確指示且先檢查內部追蹤、商業規劃、個資及安全資訊；必要時建議去敏的公開 roadmap。一般「全部上傳」不構成公開授權。
+預設保留獨立規則 `TODO.md`，缺少時增量補上並核對忽略狀態，不覆寫其他規則。`.gitignore` 不會解除追蹤或清除歷史。公開特定 TODO 須明確指示且先檢查內部追蹤、商業規劃、個資及安全資訊；必要時建議去敏的公開 roadmap。一般「全部上傳」不構成公開授權。若規劃／TODO 權威來源位於私人 Obsidian Vault，上述原專案 `.gitignore` 禁止追蹤規則不適用於 Vault（仍嚴禁憑證且不執行 Vault Git 同步）。
 
 ## 完成標準
 

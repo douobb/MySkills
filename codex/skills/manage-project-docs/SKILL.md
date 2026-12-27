@@ -44,6 +44,7 @@ description: 盤點與分類 docs/ 文件，檢查獨立閱讀價值及公開適
 - 核准私有歸檔時重用 `docs/private/` 與獨立忽略規則 `docs/private/`，缺少才增量補建，保留既有規則且不放 `.gitkeep`。維持 `docs/PRD.md`、根目錄 `TODO.md` 的預設私有邊界。
 - 私有文件已 tracked／staged／待推送時回報精確路徑並停止相關 Git／公開操作；不自行取消追蹤。`.gitignore` 不清除追蹤或遠端歷史，不自動重寫歷史或強制推送。
 - 發現真實憑證時停止處理相關內容，不輸出值，建議撤銷／輪替；將它搬進 `docs/private/` 不能補救暴露。
+- 若專案已導入個人 Obsidian Vault，先透過 `project-context` 確認私人文件的權威來源，避免在原專案重建已遷移文件；將原專案私人文件遷移至 Vault 時，須先寫入 Vault、驗證完整性並確認已有可復原備份或 Vault 完成 Git 保存，再依授權清理原檔（特別留意原本遭 `.gitignore` 忽略的文件刪除後無法由原專案 Git 歷史復原）。
 
 ## 完成標準
 

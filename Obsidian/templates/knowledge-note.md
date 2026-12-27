@@ -2,15 +2,13 @@
 type: knowledge
 status: active
 updated: YYYY-MM-DD
-tags:
-  - knowledge
 ---
 
 # <知識主題標題>
 
 ## 結論與適用情境
 
-- 簡要說明核心結論、最佳實踐或設計原則，以及適用／不適用的條件。
+- 簡要說明核心結論、設計原則與適用／不適用條件。
 
 ## 原因與取捨
 
@@ -18,5 +16,5 @@ tags:
 
 ## 關聯專案與參考來源
 
-- 關聯專案：`[[projects/<project>/overview]]`
+- 關聯專案：`[專案名稱](../projects/<project>/overview.md)`
 - 參考來源：官方文件連結或原始討論摘要（不含敏感資訊）。
