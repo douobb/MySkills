@@ -131,3 +131,11 @@ Add only this key if `[features]` already exists; it does not replace system per
 | Native structured prompts | `request_user_input` | `ask_question` (plain chat for simple approvals) |
 | Standalone subagents | `agents/luna-worker.toml` (Luna Max) | Native subagent tools |
 | Orca collaboration entry | Primary Agent auto-loads `orca-collaboration` (native Orca dispatch); Workers follow shared guardrails without mixing native subagents | Primary Agent auto-loads `orca-collaboration`; standalone mode unaffected |
+
+## References & Acknowledgements
+
+MySkills draws inspiration from the engineering principles and workflows of the following open-source projects, integrating selected ideas into its own Skills and rules without depending on their full workflows:
+
+- [Cyber Slave Owner](https://github.com/1314521gjy/cyber-slave-owner): Multi-agent collaboration, engineering investigation, outcome-level verification, and context management.
+- [pstack](https://github.com/cursor/plugins/tree/main/pstack): Code minimalism, engineering design, evidence-driven verification, and preventing recurring mistakes.
+- [Matt Pocock Skills](https://github.com/mattpocock/skills): Test-driven development, domain modeling, modular design, and writing agent documentation.

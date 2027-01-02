@@ -131,3 +131,11 @@ default_mode_request_user_input = true
 | 原生多選提問 | `request_user_input` | `ask_question`（簡單確認／授權走一般對話） |
 | 獨立模式 Subagent | `agents/luna-worker.toml`（Luna Max） | 原生子代理工具 |
 | Orca 協作入口 | 主 Agent 預設載入 `orca-collaboration`（走 Orca 原生派遣）；Worker 遵守共用護欄且不混用原生 Subagent | 主 Agent 預設載入 `orca-collaboration`；獨立模式不受影響 |
+
+## 參考與致謝
+
+MySkills 參考下列開源專案的工程理念與工作方法，並依個人使用需求重新整理並整合至既有 Skills 與規範中，不依賴其完整工作流：
+
+- [Cyber Slave Owner](https://github.com/1314521gjy/cyber-slave-owner)：多 Agent 協作、工程調查、效果驗證與上下文管理。
+- [pstack](https://github.com/cursor/plugins/tree/main/pstack)：程式碼精簡、工程設計、證據導向驗證與防止重複錯誤。
+- [Matt Pocock Skills](https://github.com/mattpocock/skills)：測試驅動開發、領域建模、模組設計與 Agent 文件撰寫。
