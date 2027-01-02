@@ -25,11 +25,11 @@
   - Antigravity 額度不足時：`Neon → Astra Medium 實作 → Sol 或獨立 Astra 審查 → Neon`。
   - Codex 主導時：`Astra Medium` 作為 Coordinator，依任務複雜度推薦適合的 Executor 與 Reviewer。
 - **Helium 推理強度考量**：Helium 採用 High 作為預設，係基於官方推薦設定與 Agentic Coding 整體執行效率考量，不宣稱 High 必然比 Medium 更節省訂閱額度；Coordinator 仍須依任務複雜度、風險、可用性與已知額度彈性推薦。
-- **設計與前端實作區分**：日常 UI/UX 設計由 Coordinator 兼任；複雜 UI/UX 或資訊架構優先考慮 Neon、Opus 5.5 或 Astra；Helium 與 Sonnet 5.5 主責設計落地與程式碼實作（Hydrogen 作為備用）。
-- **跨系列獨立審查**：日常獨立審查預設 Sol Medium；複雜、高風險、重大架構或 Sol 難以有效判斷時改選 Astra（Medium／High）或備援 Opus 5.5；Helium、Hydrogen、Sonnet 不列為優先 Reviewer（不硬性禁止使用者指定），適合時優先與實作者採不同模型系列交叉驗證。
+- **設計與前端實作區分**：日常 UI/UX 設計由 Coordinator 兼任；複雜 UI/UX 或資訊架構優先考慮 Neon、Astra，Opus 5.5 作為備援；Helium 維持主要設計落地與程式碼實作，Hydrogen、Sonnet 5.5 按需備援。
+- **跨系列獨立審查**：日常獨立審查預設 Sol Medium；複雜、高風險或 Sol 難以有效判斷時優先考慮 Astra（Medium／High），Opus 5.5 作為備援；Helium、Hydrogen、Sonnet 不列為優先 Reviewer（不硬性禁止使用者指定），適合時優先與實作者採不同模型系列交叉驗證。
 
 ## 3. 額度與模型選擇原則
 
 - **主要平台與備援定位**：Gemini 與 Codex 為主要工作平台，合理分攤研究、實作與審查；Claude 系列因額度較有限定位為備援。模型能力與任務適配優先，額度平衡其次，不為平衡額度增加無必要派遣。
-- **保護 Coordinator 額度與上下文**：優先維持既有 Coordinator 的上下文與可用額度，將適合委派的大量技術研究與程式碼探索交給 Worker；必要時才透過調整 Worker 分工或使用 Handoff Skill 交接主控。
+- **保護 Coordinator 額度與上下文**：優先透過調整 Worker 分工（並將適合委派的大量技術研究與程式碼探索交給 Worker）保護既有 Coordinator 的額度與上下文，確有必要才使用 Handoff Skill 交接主控。
 - 額度僅為模型推薦參考因素（非固定分工或自動切換）；僅在使用者提供額度資訊或平台具可驗證原生查詢時納入具體額度，**不自行推測剩餘額度、不直接跨平台換算百分比、不自動更換已確認的模型分工**。

@@ -9,7 +9,7 @@
 
 ## 多 Agent 協作
 
-- 在 Orca 環境中（進入程式開發或較複雜修改時，每對話最多檢查一次 `ORCA_CLI_COMMAND` 或 `ORCA_TERMINAL_HANDLE`；純討論、需求確認或文件維護無須檢查），一般功能開發與較複雜修改預設使用 `orca-collaboration` 與 Orca 官方 `orchestration` Skill，不混用原生 Subagent；簡單低風險任務可直接處理。若缺少必要 Skill 或無法派遣，須如實回報原因，不得默默包辦。
+- 在 Orca 環境中（進入程式開發、較複雜修改或明確要求多 Agent 工程研究時，每對話最多檢查一次 `ORCA_CLI_COMMAND` 或 `ORCA_TERMINAL_HANDLE`；普通問答、一般討論、簡單研究、需求確認或文件維護無須檢查），預設使用 `orca-collaboration` 與 Orca 官方 `orchestration` Skill，不混用原生 Subagent；簡單低風險任務可直接處理。若缺少必要 Skill 或無法派遣，須如實回報原因，不得默默包辦。
 - 受派遣的 Worker（依 Orca 原生 preamble 辨識）遵循 Orca 原生指示、本次任務範圍與共用護欄（`~/.codex/references/agent-collaboration.md`），不載入 `orca-collaboration`，不混用原生 Subagent 或重新派遣。
 - 非 Orca 獨立使用 Codex 時，可依任務需求將範圍明確的實作委派給 `gpt-6-luna`（`max` reasoning effort）原生 Subagent，相近工作優先複用；主代理界定範圍並核對實際差異與驗證證據，指定能力不可用時回報不默默替換。
 
