@@ -1,6 +1,7 @@
 ---
 type: project-overview
 project: <project-id>
+title: <專案名稱>
 status: active
 stage: planning
 updated: YYYY-MM-DD
@@ -16,7 +17,7 @@ repo: <repo-url>
 
 ## Roadmap 與文件導覽
 
-- Roadmap：[roadmap.md](./roadmap.md)（中大型專案改列 `./roadmap/` 下對應里程碑卡片）
+- Roadmap：[roadmap.md](./roadmap.md)（中大型專案改列 `./roadmap/` 下對應里程碑文件）
 - 設計與決策：[design.md](./design.md)（按需建立）
 - 參考與研究：[references.md](./references.md)（按需建立）
 

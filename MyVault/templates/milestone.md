@@ -1,13 +1,14 @@
 ---
 type: milestone
 project: <project-id>
+title: <功能或里程碑名稱>
 status: planned
 order: 1
 ---
 
 # <功能或里程碑名稱>
 
-> 適用中大型專案於 `projects/<project>/roadmap/` 下作為獨立卡片（小型專案可直接於單一 `roadmap.md` 沿用以下區塊）。細部 TODO 保留於本檔，不為每個小任務另建檔案。
+> 適用中大型專案於 `projects/<project>/roadmap/` 下作為獨立里程碑文件（小型專案可直接於單一 `roadmap.md` 沿用以下區塊）。細部 TODO 保留於本檔，不為每個小任務另建檔案。
 
 ## 目標與驗收重點
 
