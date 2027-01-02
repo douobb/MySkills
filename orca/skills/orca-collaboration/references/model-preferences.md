@@ -9,10 +9,10 @@
 | **Gemini 4 Neon** | Medium（複雜規劃 High） | Coordinator、UI/UX 與產品規劃 | Researcher、技術分析、小型任務直接實作 |
 | **Gemini Helium** | High（官方預設；Medium 用於簡單功能／局部修改／明確規格；XHigh 僅用於 High 無法解決的困難任務，不作日常預設） | Antigravity 預設主力 Executor：一般功能開發、前後端實作、測試、維護、跨模組修改與精準程式碼修改 | 既有 UI/UX 設計落地、平行子任務 |
 | **Gemini 4 Hydrogen** | Medium（複雜／跨模組 High） | 備用 Executor：前後端實作、Bug 修正、測試與維護（依實際表現、可用性與使用者偏好選用） | 既有 UI/UX 設計落地 |
-| **Claude Sonnet 5.5** | 日常適中（複雜可提高） | 實作型 Worker：日常功能、前端開發、既有碼維護、重構、Bug 修正、測試、設計落地 | 不列為 Coordinator 或 Design 優先候選（不限制使用者另行指定） |
-| **Claude Opus 5.5** | Medium／High（依平台支援） | 進階 Reviewer、架構分析與深度審查、複雜 UI/UX 與資訊架構規劃、Researcher | 進階 Coordinator、複雜實作 |
-| **GPT-6.3 Astra** | Medium（High 僅於高難度任務、深層除錯、複雜架構分析或 Medium 無法有效解決時推薦） | Codex 預設主力：Coordinator、日常程式實作、複雜任務與獨立程式碼審查 | 複雜系統與架構分析、深層除錯、跨模組大型功能、長時間多步驟工程與跨系列交叉驗證 |
-| **GPT-6.2 Sol** | Low／Medium | 輕量開發、局部修正、範圍明確的任務與替代模型（非 Codex 預設主力） | 替代 Reviewer 與輔助分析 |
+| **Claude Sonnet 5.5** | 日常適中（複雜可提高） | 備援實作型 Worker（Antigravity 額度有限，不作日常預設）：日常功能、前端開發、既有碼維護、重構、Bug 修正、測試、設計落地 | 不列為 Coordinator、Design 或優先 Reviewer 候選（主要模型不可用／額度不足或使用者指定時推薦） |
+| **Claude Opus 5.5** | Medium／High（依平台支援） | 備援進階選項（Antigravity 額度有限，不作日常預設）：進階 Reviewer、架構分析與深度審查、複雜 UI/UX 與資訊架構規劃、Researcher | 進階 Coordinator、複雜實作（需額外第三方觀點或使用者指定時推薦） |
+| **GPT-6.3 Astra** | Medium（High 僅於高難度任務、深層除錯、複雜架構分析或 Medium 無法有效解決時推薦） | Codex 預設主力：Coordinator、技術研究、架構分析、深層除錯、按需 Technical Advisor、日常與複雜程式實作 | 進階審查（複雜、高風險、重大架構或 Sol 難以有效判斷時；不作日常預設 Reviewer）與跨系列交叉驗證 |
+| **GPT-6.2 Sol** | Low／Medium | 日常預設獨立 Reviewer（Medium）；輕量開發、局部修正與範圍明確的任務 | 替代模型與輔助分析 |
 | **GPT-6 Luna** | **Max**（維持既有習慣） | 輔助實作（批次、重複且規格明確工作、程式調查、測試補充）與 Codex 獨立模式原生 Subagent（`luna-worker.toml`） | 獨立明確子任務 |
 
 > 實際模型 ID／slug 與推理強度以本機 `agy`、Codex 與 Orca 當前版本支援值為準，不硬編碼未確認參數。
@@ -20,15 +20,16 @@
 ## 2. 使用與選型偏好
 
 - **推薦協作流程（可覆蓋，非強制分工）**：
-  - 日常預設：`Neon Medium（主控與規劃）→ Helium High（實作與測試）→ Astra Medium（獨立審查）→ Neon Medium（驗收）`。
+  - 日常預設：`Neon Medium（主控與規劃）→ Helium High（實作與測試）→ Sol Medium（獨立審查）→ Neon Medium（驗收）`。
+  - 研究先行（按需，非必要前置）：`Neon → Astra 研究 → 主控評估與使用者確認 → 適合的 Executor → Sol 或進階 Reviewer → Neon 驗收`。
   - Antigravity 額度不足時：`Neon → Astra Medium 實作 → Sol 或獨立 Astra 審查 → Neon`。
   - Codex 主導時：`Astra Medium` 作為 Coordinator，依任務複雜度推薦適合的 Executor 與 Reviewer。
 - **Helium 推理強度考量**：Helium 採用 High 作為預設，係基於官方推薦設定與 Agentic Coding 整體執行效率考量，不宣稱 High 必然比 Medium 更節省訂閱額度；Coordinator 仍須依任務複雜度、風險、可用性與已知額度彈性推薦。
 - **設計與前端實作區分**：日常 UI/UX 設計由 Coordinator 兼任；複雜 UI/UX 或資訊架構優先考慮 Neon、Opus 5.5 或 Astra；Helium 與 Sonnet 5.5 主責設計落地與程式碼實作（Hydrogen 作為備用）。
-- **跨系列獨立審查**：一般審查預設 Astra Medium，高風險或重大架構可選 Astra High 或 Opus 5.5，輕量或替代審查可選 Sol；適合時優先與實作者採不同模型系列交叉驗證。
+- **跨系列獨立審查**：日常獨立審查預設 Sol Medium；複雜、高風險、重大架構或 Sol 難以有效判斷時改選 Astra（Medium／High）或備援 Opus 5.5；Helium、Hydrogen、Sonnet 不列為優先 Reviewer（不硬性禁止使用者指定），適合時優先與實作者採不同模型系列交叉驗證。
 
 ## 3. 額度與模型選擇原則
 
-- 額度屬於模型推薦的參考因素，而非固定分工或自動切換條件；某平台或模型系列額度偏低時，優先選用其他具備適當能力且可用的模型，以平衡品質與額度消耗。
-- 優先維持目前 Coordinator 與既有上下文，透過調整 Worker 分工降低切換成本；必要時才使用 Handoff Skill 交接主控。
-- 僅在使用者提供額度資訊，或平台具備可驗證的原生查詢能力時，將具體剩餘額度納入判斷；**不自行推測剩餘額度、不假設不同平台百分比可直接換算、不擅自變更已確認的模型分工**。
+- **主要平台與備援定位**：Gemini 與 Codex 為主要工作平台，合理分攤研究、實作與審查；Claude 系列因額度較有限定位為備援。模型能力與任務適配優先，額度平衡其次，不為平衡額度增加無必要派遣。
+- **保護 Coordinator 額度與上下文**：優先維持既有 Coordinator 的上下文與可用額度，將適合委派的大量技術研究與程式碼探索交給 Worker；必要時才透過調整 Worker 分工或使用 Handoff Skill 交接主控。
+- 額度僅為模型推薦參考因素（非固定分工或自動切換）；僅在使用者提供額度資訊或平台具可驗證原生查詢時納入具體額度，**不自行推測剩餘額度、不直接跨平台換算百分比、不自動更換已確認的模型分工**。

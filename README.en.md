@@ -9,7 +9,7 @@ This repository maintains personal project-workflow Skills, concise platform glo
 ```text
 .
 ├── shared/
-│   ├── skills/                     # 6 cross-platform workflow Skills (including project-context)
+│   ├── skills/                     # 7 cross-platform workflow Skills (including project-context, engineering-investigation)
 │   └── rules/
 │       └── agent-collaboration.md  # Multi-agent guardrails (scope, UI/UX, docs, review & safety)
 ├── codex/
@@ -54,6 +54,7 @@ This repository maintains personal project-workflow Skills, concise platform glo
 | `write-project-todo` | `shared/skills/` | Authored for this repository | Creates or incrementally updates a private-by-default `TODO.md` checklist |
 | `write-project-readme` | `shared/skills/` | Authored for this repository | Synchronizes Traditional Chinese and English README files from verified facts |
 | `code-review` | `shared/skills/` | External skill with personal modifications | Original source currently unconfirmed; read-only code review including independent multi-agent checks |
+| `engineering-investigation` | `shared/skills/` | Authored for this repository | Falsifiable investigation, root-cause analysis, architecture evaluation, and benchmarked performance analysis for complex engineering problems |
 | `project-context` | `shared/skills/` | Authored for this repository | Connects project Agents to the personal Markdown knowledge base (MyVault) for on-demand context loading, project progress/decision updates, research synthesis, and doc migration (own project folder only; no MyVault Git sync) |
 | `manage-project-docs` | `codex/`, `antigravity/` | Authored for this repository | Inventories and classifies `docs/` for independent public readability; adapted per platform |
 | `manage-project-git` | `codex/`, `antigravity/` | Authored for this repository | Safely initializes Git, scans secrets/private paths, commits, and pushes; adapted for each platform's prompts and sandbox |
@@ -65,7 +66,7 @@ Except for the skills explicitly marked as external or adapted above, all remain
 
 ## Installation and Activation
 
-### 1. Install MySkills (9 Core Skills Require No Orca Dependency)
+### 1. Install MySkills (10 Core Skills Require No Orca Dependency)
 
 Use the root [install.ps1](install.ps1) script (PowerShell on Windows):
 

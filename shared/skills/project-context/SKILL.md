@@ -22,8 +22,8 @@ description: 供各專案 Agent 連接個人 Markdown 知識庫（MyVault），�
 
 ## 單一權威來源與安全底線
 
-- **MyVault 負責**：私人規劃、進度、Roadmap、TODO、研究筆記、討論結論與跨專案知識。
-- **原專案 Repo 負責**：希望公開的文件，以及須與程式碼 Git 版本緊密綁定的技術規格（如公開 README、API／Schema 契約、與程式碼同版的 ADR）。
+- **MyVault 負責**：長期專案規劃、進度、Roadmap、TODO、研究筆記、討論結論與跨專案知識（不重複保存 Orca 即時任務、Worker 狀態或 Session 細節）。
+- **原專案 Repo 負責**：希望公開的文件、須與程式碼 Git 版本緊密綁定的技術契約（如公開 README、API／Schema 契約、與程式碼同版的 ADR），以及短期除錯、臨時報告與工作樹交接（留於原專案既有私有目錄）。
 - **不重複維護**：同一資訊只保留一份權威來源，另一端僅留簡短指標；嚴禁寫入憑證、Token、API Key、密碼、私鑰或非必要個資，發現疑似機密時停止寫入並提醒使用者。
 
 ## 核心工作流程
@@ -32,11 +32,12 @@ description: 供各專案 Agent 連接個人 Markdown 知識庫（MyVault），�
 
 1. 依前述規則定位 MyVault 與 `projects/<project>/`。
 2. 優先讀取 `projects/<project>/overview.md`，掌握狀態、核心決策、Roadmap 入口與文件導覽。
-3. 僅在本次任務需要時，再依連結讀取專案內子文件（如 `roadmap.md`、`roadmap/*.md`、`design.md`、`references.md`），或透過 `INDEX.md`、`PROFILE.md` 定位特定 `knowledge/` 與他專案 `overview.md`。
+3. 開工與技術研究時，按需依連結讀取專案內子文件（如 `roadmap.md`、`roadmap/*.md`、`design.md`、`references.md`），或透過 `INDEX.md`、`PROFILE.md` 定位特定 `knowledge/` 與他專案 `overview.md`；**既有研究、決策與工程經驗若原始證據與適用條件仍一致，優先直接重用，避免重複研究**。
 
-### 2. 階段性更新專案進度與 Roadmap
+### 2. 階段性更新專案進度、Roadmap 與工程經驗
 
-- 階段任務完成並經驗證後，更新 `overview.md` 與對應 Roadmap／設計文件；**只維護最新狀態與必要決策原因**，不累積冗長重複的進度流水帳。
+- 階段任務完成並經驗證後，低頻更新 `overview.md` 與對應 Roadmap／設計文件（不強制每次實作新增心得或報告）；**只維護最新狀態與必要決策原因**，不累積冗長重複的進度流水帳。
+- **高價值經驗沉澱**：只保存能改變未來決策、避免重複錯誤或降低重複探索成本的知識；按需註記適用版本、環境、驗證證據、已知限制與不適用情境，區分已驗證結論、待確認假設與已失效經驗。同類知識優先更新或整併，版本／環境改變時再按需重新核對（不設繁瑣固定到期日）。
 - **彈性 Roadmap 結構**：小型專案使用單一 `roadmap.md`；中大型專案將有獨立管理價值的功能、階段或里程碑拆於 `roadmap/*.md`，細部 TODO 保留在對應文件內，不為每個小任務建獨立檔，也不額外維護重複的看板資料。
 
 ### 3. 整理網頁 Chat 研究與討論結論

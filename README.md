@@ -9,7 +9,7 @@
 ```text
 .
 ├── shared/
-│   ├── skills/                     # 6 個跨平台共用工作流 Skills（含 project-context）
+│   ├── skills/                     # 7 個跨平台共用工作流 Skills（含 project-context、engineering-investigation）
 │   └── rules/
 │       └── agent-collaboration.md  # 多 Agent 協作護欄（修改範圍、UI/UX、文件、審查與安全）
 ├── codex/
@@ -54,6 +54,7 @@
 | `write-project-todo` | `shared/skills/` | 自行撰寫 | 建立或增量更新預設私有的 `TODO.md` 實作清單 |
 | `write-project-readme` | `shared/skills/` | 自行撰寫 | 依儲存庫事實同步維護繁體中文與英文 README |
 | `code-review` | `shared/skills/` | 外部 Skill 經個人微調 | 原始來源目前未確認；純唯讀審查，並支援多 Agent 獨立審查檢核 |
+| `engineering-investigation` | `shared/skills/` | 自行撰寫 | 針對複雜技術選型、根因不明 Bug、跨模組問題與效能瓶頸進行可證偽調查與實驗分析 |
 | `project-context` | `shared/skills/` | 自行撰寫 | 連接個人 Markdown 知識庫 MyVault：按需讀取專案脈絡與跨專案知識、更新自身專案進度與決策、整理研究與遷移文件（不執行 MyVault Git 同步） |
 | `manage-project-docs` | `codex/`、`antigravity/` | 自行撰寫 | 盤點與分類 `docs/` 獨立公開價值；各平台適配原生互動確認 |
 | `manage-project-git` | `codex/`、`antigravity/` | 自行撰寫 | 安全初始化 Git、檢查機密與私有路徑、精確提交推送；各平台適配互動與沙盒邊界 |
@@ -65,7 +66,7 @@
 
 ## 安裝與啟用
 
-### 1. 安裝 MySkills（核心 9 個 Skills 不依賴 Orca）
+### 1. 安裝 MySkills（核心 10 個 Skills 不依賴 Orca）
 
 使用根目錄 [install.ps1](install.ps1)（PowerShell，Windows）：
 
